@@ -152,6 +152,9 @@ pre {
   padding-top: env(safe-area-inset-top, 0px);
 }
 
+/* a section reached by an anchor clears the sticky header */
+main section[id] { scroll-margin-top: calc(var(--header-h) + 1.5rem); }
+
 .site-header__inner {
   display: flex;
   align-items: center;
@@ -281,7 +284,7 @@ pre {
   justify-content: center;
   gap: 1.5rem;
 }
-.site-footer__links a { color: var(--ink); }
+.site-footer__links a { color: var(--ink); padding-block: 0.45rem; }
 .site-footer__year { text-align: right; }
 
 @media (max-width: 640px) {

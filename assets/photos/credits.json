@@ -1,29 +1,5 @@
 [
  {
-  "file": "assets/photos/submarine-telegraph-cable-in-the-early-1900s.png",
-  "media": "image",
-  "ref": "commons:154233791",
-  "title": "Submarine telegraph cable in the early 1900s (3)",
-  "creator": "Cerevisae",
-  "creatorUrl": null,
-  "date": "2024-09-22",
-  "license": "CC BY-SA 4.0",
-  "licenseCode": "by-sa",
-  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
-  "creditRequired": true,
-  "page": "https://commons.wikimedia.org/wiki/File:Submarine_telegraph_cable_in_the_early_1900s_(3).png",
-  "via": "Wikimedia Commons",
-  "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/45/Submarine_telegraph_cable_in_the_early_1900s_%283%29.png/1920px-Submarine_telegraph_cable_in_the_early_1900s_%283%29.png",
-  "width": 1920,
-  "height": 891,
-  "bytes": 1486662,
-  "credit": "\"Submarine telegraph cable in the early 1900s (3)\" by Cerevisae, CC BY-SA 4.0, via Wikimedia Commons",
-  "notes": [
-   "Share-alike: an altered version (recoloured, combined with other pictures) must be shared under the same licence."
-  ],
-  "saved": "2026-10-19T04:56:04.840Z"
- },
- {
   "file": "assets/photos/balticservers-data-center.jpg",
   "media": "image",
   "ref": "commons:26575836",
@@ -204,5 +180,27 @@
   "credit": "\"Книжка сберегательная № 880054 польской почтово-сберегательной кассы. Записи по счёту--mo…\" by Pocztowa Kasa Oszczędności (issuing institution); printed d…, public domain, via Wikimedia Commons",
   "notes": [],
   "saved": "2026-10-20T02:25:03.428Z"
+ },
+ {
+  "file": "assets/photos/vote-counting-broby.jpg",
+  "media": "image",
+  "ref": "commons:175125035",
+  "title": "Vote counting in Broby",
+  "creator": "Bror Brandt",
+  "creatorUrl": null,
+  "date": null,
+  "license": "CC BY 4.0",
+  "licenseCode": "by",
+  "licenseUrl": "https://creativecommons.org/licenses/by/4.0",
+  "creditRequired": true,
+  "page": "https://commons.wikimedia.org/wiki/File:Vote_counting_in_Broby_1964_(JOKAVN4A2E43-1).tif",
+  "via": "Wikimedia Commons",
+  "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c1/Vote_counting_in_Broby_1964_%28JOKAVN4A2E43-1%29.tif/lossy-page1-1280px-Vote_counting_in_Broby_1964_%28JOKAVN4A2E43-1%29.tif.jpg",
+  "width": 1280,
+  "height": 1265,
+  "bytes": 353481,
+  "credit": "\"Vote counting in Broby\" by Bror Brandt, CC BY 4.0, via Wikimedia Commons",
+  "notes": [],
+  "saved": "2026-10-20T04:41:48.270Z"
  }
 ]

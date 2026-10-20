@@ -28,7 +28,7 @@
   --font-text: "General Sans", system-ui, -apple-system, "Segoe UI", sans-serif;
 
   /* five sizes: display, head, lead, body, small */
-  --step-display: clamp(2.05rem, 8.4vw, 5rem);
+  --step-display: clamp(1.5rem, 8.4vw, 5rem);
   --step-head: clamp(1.75rem, 1.2rem + 2.4vw, 3.25rem);
   --step-lead: clamp(1.25rem, 1.06rem + 0.82vw, 1.75rem);
   --step-body: clamp(1.0625rem, 1rem + 0.28vw, 1.1875rem);

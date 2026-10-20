@@ -65,7 +65,7 @@ npm run dev
 │   └── generate-seo-files.cjs  robots.txt and sitemap.xml
 ├── assets/
 │   ├── fonts/                General Sans, self-hosted, subset to 400/500/700
-│   └── photos/               eight photographs plus credits.json
+│   └── photos/               nine photographs plus credits.json
 └── vite.config.js            one input per screen
 ```
 
@@ -107,7 +107,7 @@ npm run build
 
 ## Credits
 
-Eight photographs from Wikimedia Commons, converted to greyscale and resized, each
+Nine photographs from Wikimedia Commons, converted to greyscale and resized, each
 credited in its caption and listed in full on `privacy.html`. Author, licence and source
 URL for every one are recorded in [`assets/photos/credits.json`](assets/photos/credits.json).
 

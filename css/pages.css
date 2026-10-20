@@ -127,6 +127,7 @@
   padding: 0.6rem 1rem 0.6rem 0;
   text-align: left;
   vertical-align: baseline;
+  overflow-wrap: anywhere;
 }
 
 .table th:last-child,
@@ -161,6 +162,16 @@
   .band--field .table td::before { color: var(--field-muted); }
   .table tbody td:first-child,
   .table tbody td:last-child { border-radius: 0; }
+}
+
+/* on the narrowest phones the label column takes too much; narrow it rather than
+   stacking, which would double the height of a long table */
+@media (max-width: 420px) {
+  .table td {
+    grid-template-columns: minmax(0, 5.5rem) minmax(0, 1fr);
+    gap: 0.5rem;
+  }
+  .table td::before { font-size: 12px; }
 }
 
 /* ---------- key and value rows ---------- */
@@ -285,6 +296,8 @@
   color: var(--muted);
 }
 
+.plate > .note { margin-top: 0.9rem; }
+
 .callout {
   display: grid;
   gap: 0.5rem;
@@ -406,6 +419,10 @@
   min-width: 0;
 }
 
+/* a link inside a sentence: the padding grows the touch target without
+   changing the line box, and inline targets are exempt from the 24px rule */
+.prose a { padding-block: 0.2rem; }
+
 .prose h2 {
   font-size: var(--step-lead);
   margin-top: 1rem;
@@ -429,6 +446,12 @@
   }
 
   .doc__body { grid-column: 1 / -1; }
+}
+
+.figs--3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+
+@media (max-width: 900px) {
+  .figs--3 { grid-template-columns: 1fr; }
 }
 
 @media (max-width: 640px) {
