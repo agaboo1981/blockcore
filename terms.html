@@ -1,0 +1,169 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Terms | BlockCore</title>
+<meta name="description" content="BlockCore is a specification and interface study. No network is operated, no funds are held, no accounts exist, and nothing here is a live service.">
+<meta name="theme-color" content="#18191b">
+<link rel="manifest" href="manifest.json">
+<link rel="icon" href="assets/icon.svg" type="image/svg+xml">
+<link rel="preload" as="font" type="font/woff2" href="assets/fonts/general-sans-700.woff2" crossorigin>
+<link rel="preload" as="font" type="font/woff2" href="assets/fonts/general-sans-400.woff2" crossorigin>
+<link rel="stylesheet" href="css/tokens.css">
+<link rel="stylesheet" href="css/base.css">
+<link rel="stylesheet" href="css/pages.css">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Terms | BlockCore">
+<meta property="og:description" content="A specification and interface study. No network is operated and nothing here is a live service.">
+<meta property="og:image" content="assets/og.png">
+<meta property="og:url" content="https://blockcore.vercel.app/terms.html">
+<meta name="twitter:card" content="summary_large_image">
+<script>document.documentElement.classList.add('js')</script>
+</head>
+<body>
+
+<a class="skip" href="#main">Skip to content</a>
+
+<!-- @partial:header -->
+<header class="site-header">
+  <div class="wrap site-header__inner">
+    <a class="wordmark" href="index.html">BlockCore</a>
+    <nav class="site-nav" aria-label="Sections">
+      <a href="docs.html">Docs</a>
+      <a href="explorer.html">Explorer</a>
+      <a href="governance.html">Governance</a>
+      <a href="status.html">Status</a>
+    </nav>
+    <a class="btn btn--solid" href="developers.html">Build on BlockCore</a>
+    <button class="nav-toggle" type="button" id="nav-toggle" aria-expanded="false" aria-controls="drawer">
+      <span class="nav-toggle__bars" aria-hidden="true"></span>
+      <span class="sr-only">Menu</span>
+    </button>
+  </div>
+</header>
+
+<div class="drawer" id="drawer" hidden>
+  <button class="drawer__close" type="button" id="drawer-close" aria-label="Close menu">&#215;</button>
+  <nav aria-label="Sections">
+    <a href="docs.html">Docs</a>
+    <a href="explorer.html">Explorer</a>
+    <a href="governance.html">Governance</a>
+    <a href="status.html">Status</a>
+    <a href="developers.html">Build on BlockCore</a>
+  </nav>
+</div>
+<!-- @endpartial -->
+
+<main id="main">
+
+<section class="page-head">
+  <div class="wrap">
+    <h1 class="page-head__title" data-reveal>This is a study, not a network.</h1>
+    <p class="page-head__lead" data-reveal>BlockCore is a written specification and an interface built around it. No chain is running, no funds are held, and no account exists.</p>
+    <p class="page-head__meta" data-reveal>
+      <a class="btn btn--solid" href="privacy.html">What the site collects</a>
+      <a class="btn btn--quiet" href="docs.html">Read the spec</a>
+    </p>
+  </div>
+</section>
+
+<section class="sec">
+  <div class="wrap cols">
+    <div class="c7">
+      <div class="prose">
+        <h2 data-reveal>What you are looking at</h2>
+        <p data-reveal>Every figure on this site is a design figure. The 762 ms median finality, the 1,438 validators, the 83,300 transactions per second at full load: each one comes from the model the specification describes, worked out on the page you are reading. None of them was measured on a running chain, because there is no running chain.</p>
+        <p data-reveal>The interface is real in the sense that matters here. It reads, it responds, it computes its own numbers from a stated model, and it prints the arithmetic so you can check it. What it does not do is talk to a node.</p>
+      </div>
+      <div class="prose" style="margin-top: 2.5rem;">
+        <h2 data-reveal>What you may do with it</h2>
+        <p data-reveal>Read it, quote it, argue with it. If you reprint a passage or a figure, name the source. The photographs are other people's work: each one carries its author and licence in the caption and again on the <a href="privacy.html">privacy page</a>, and those terms travel with the image wherever it appears.</p>
+        <p data-reveal>Nothing here is advice. No promise is made about fitness, availability or correctness, and no liability is accepted for a decision taken on the strength of a design document.</p>
+      </div>
+    </div>
+
+    <div class="c5">
+      <div class="plate" data-ui data-reveal>
+        <div class="plate__head"><b>Not offered here</b><span>the whole list</span></div>
+        <table class="table">
+          <thead>
+            <tr><th>Item</th><th>State</th></tr>
+          </thead>
+          <tbody>
+            <tr><td data-label="Item">Custody of funds</td><td data-label="State">not offered</td></tr>
+            <tr><td data-label="Item">An exchange or market</td><td data-label="State">not offered</td></tr>
+            <tr><td data-label="Item">A validator to join</td><td data-label="State">not run</td></tr>
+            <tr><td data-label="Item">A public RPC endpoint</td><td data-label="State">not hosted</td></tr>
+            <tr><td data-label="Item">A token or a sale</td><td data-label="State">none issued</td></tr>
+            <tr><td data-label="Item">A published package</td><td data-label="State">none published</td></tr>
+            <tr><td data-label="Item">A security audit</td><td data-label="State">none commissioned</td></tr>
+            <tr><td data-label="Item">An account</td><td data-label="State">none exist</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="note" style="margin-top: 1.25rem;" data-reveal>The last two rows are the ones people ask about. An audit is a claim about code that has been run against adversaries. This study has no code in production to audit, so it makes no such claim.</p>
+    </div>
+  </div>
+</section>
+
+<section class="band band--surface">
+  <div class="wrap cols">
+    <div class="c7">
+      <div class="prose">
+        <h2 data-reveal>If the study ever becomes software</h2>
+        <p data-reveal>A specification becomes a network at one moment: when somebody other than its author runs a node. If that happens, the terms will be rewritten, the figures on this site will be replaced by measured ones, and the revision record below will say so.</p>
+      </div>
+    </div>
+    <div class="c5">
+      <div class="plate" data-ui data-reveal>
+        <div class="plate__head"><b>Revision record</b><span>three entries</span></div>
+        <dl class="kv">
+          <div><dt>September 2026</dt><dd>Interface rebuilt</dd></div>
+          <div><dt>March 2026</dt><dd>Photographs credited</dd></div>
+          <div><dt>November 2025</dt><dd>First published</dd></div>
+        </dl>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="sec">
+  <div class="wrap">
+    <div class="band__head">
+      <h2 class="band__title" data-reveal>Two records, neither of them a ledger of value.</h2>
+      <p class="band__say" data-reveal>The book is how a balance was kept before it was kept in software. The floor is what a market looks like when real money is at stake. This site is neither, and the distinction is the point of the row above.</p>
+    </div>
+    <div class="figs">
+      <figure class="photo photo--wide" data-reveal>
+        <img src="assets/photos/altes-kontobuch.jpg" width="1280" height="1008" alt="An open nineteenth-century account book with ruled pages and no entries" loading="lazy" decoding="async">
+        <figcaption>An account book, ruled and empty. Dupedianer, CC BY-SA 4.0, via Wikimedia Commons.</figcaption>
+      </figure>
+      <figure class="photo photo--wide" data-reveal>
+        <img src="assets/photos/new-york-stock-exchange-trading-floor-on.jpg" width="1280" height="857" alt="Trading posts, monitors and overhead cabling on an exchange floor" loading="lazy" decoding="async">
+        <figcaption>The New York Stock Exchange trading floor. Carol M. Highsmith, public domain, via Wikimedia Commons.</figcaption>
+      </figure>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<!-- @partial:footer -->
+<footer class="site-footer">
+  <div class="wrap site-footer__inner">
+    <p>BlockCore, a specification and interface study.</p>
+    <nav class="site-footer__links" aria-label="Footer">
+      <a href="docs.html">Docs</a>
+      <a href="explorer.html">Explorer</a>
+      <a href="terms.html">Terms</a>
+      <a href="privacy.html">Privacy</a>
+    </nav>
+    <p class="site-footer__year">&copy; 2026</p>
+  </div>
+</footer>
+<!-- @endpartial -->
+
+<script type="module" src="js/shell.js"></script>
+</body>
+</html>

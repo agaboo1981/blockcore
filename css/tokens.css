@@ -1,0 +1,45 @@
+/* BlockCore — design tokens.
+   One ground, one ink, one accent. Drawn direction: "the product performs", seed 496759301.
+   Nothing here is decorative: every value is consumed by base.css or site.css. */
+
+:root {
+  color-scheme: dark;
+
+  /* ground and ink */
+  --bg: #18191b;
+  --surface: #212326;
+  --surface-2: #2a2d31;
+  --ink: #eff0f1;
+  --muted: #a8aaaf;
+
+  /* the action */
+  --accent: #ff4a1f;
+  --accent-ink: #18191b;
+
+  /* the light field: whole sections, never a tint */
+  --field: #eff0f1;
+  --field-ink: #18191b;
+  --field-surface: #ffffff;
+  --field-muted: #4a4d52;
+
+  /* state colour, used inside interface fragments only */
+  --settle: #6ea88a;
+
+  --font-text: "General Sans", system-ui, -apple-system, "Segoe UI", sans-serif;
+
+  /* five sizes: display, head, lead, body, small */
+  --step-display: clamp(2.05rem, 8.4vw, 5rem);
+  --step-head: clamp(1.75rem, 1.2rem + 2.4vw, 3.25rem);
+  --step-lead: clamp(1.25rem, 1.06rem + 0.82vw, 1.75rem);
+  --step-body: clamp(1.0625rem, 1rem + 0.28vw, 1.1875rem);
+  --step-small: clamp(0.8125rem, 0.78rem + 0.16vw, 0.9375rem);
+
+  --gap: clamp(0.5rem, 1vw, 0.75rem);
+  --pad: clamp(1rem, 3vw, 2.5rem);
+  --radius: 10px;
+  --header-h: 60px;
+
+  --ease: cubic-bezier(0.16, 1, 0.3, 1);
+  --fast: 0.22s;
+  --slow: 0.5s;
+}

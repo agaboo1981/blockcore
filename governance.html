@@ -1,0 +1,222 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Governance | BlockCore</title>
+<meta name="description" content="How a parameter changes on BlockCore: a proposal, a quorum, a 48 hour timelock and a named checkpoint. Four worked examples from the specification.">
+<meta name="theme-color" content="#18191b">
+<link rel="manifest" href="manifest.json">
+<link rel="icon" href="assets/icon.svg" type="image/svg+xml">
+<link rel="preload" as="font" type="font/woff2" href="assets/fonts/general-sans-700.woff2" crossorigin>
+<link rel="preload" as="font" type="font/woff2" href="assets/fonts/general-sans-400.woff2" crossorigin>
+<link rel="stylesheet" href="css/tokens.css">
+<link rel="stylesheet" href="css/base.css">
+<link rel="stylesheet" href="css/pages.css">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Governance | BlockCore">
+<meta property="og:description" content="A proposal, a quorum, a 48 hour timelock and a named checkpoint.">
+<meta property="og:image" content="assets/og.png">
+<meta property="og:url" content="https://blockcore.vercel.app/governance.html">
+<meta name="twitter:card" content="summary_large_image">
+<script>document.documentElement.classList.add('js')</script>
+</head>
+<body>
+
+<a class="skip" href="#main">Skip to content</a>
+
+<!-- @partial:header -->
+<header class="site-header">
+  <div class="wrap site-header__inner">
+    <a class="wordmark" href="index.html">BlockCore</a>
+    <nav class="site-nav" aria-label="Sections">
+      <a href="docs.html">Docs</a>
+      <a href="explorer.html">Explorer</a>
+      <a href="governance.html">Governance</a>
+      <a href="status.html">Status</a>
+    </nav>
+    <a class="btn btn--solid" href="developers.html">Build on BlockCore</a>
+    <button class="nav-toggle" type="button" id="nav-toggle" aria-expanded="false" aria-controls="drawer">
+      <span class="nav-toggle__bars" aria-hidden="true"></span>
+      <span class="sr-only">Menu</span>
+    </button>
+  </div>
+</header>
+
+<div class="drawer" id="drawer" hidden>
+  <button class="drawer__close" type="button" id="drawer-close" aria-label="Close menu">&#215;</button>
+  <nav aria-label="Sections">
+    <a href="docs.html">Docs</a>
+    <a href="explorer.html">Explorer</a>
+    <a href="governance.html">Governance</a>
+    <a href="status.html">Status</a>
+    <a href="developers.html">Build on BlockCore</a>
+  </nav>
+</div>
+<!-- @endpartial -->
+
+<main id="main">
+
+<section class="page-head">
+  <div class="wrap">
+    <h1 class="page-head__title" data-reveal>Proposals, quorum and a timelock.</h1>
+    <p class="page-head__lead" data-reveal>A parameter changes through a proposal that must clear quorum and then wait out a timelock before it takes effect at a named checkpoint. The four below are worked examples from the specification, not a live vote.</p>
+    <p class="page-head__meta" data-reveal>
+      <a class="btn btn--solid" href="docs.html">Read the spec</a>
+      <a class="btn btn--quiet" href="developers.html">Build against it</a>
+    </p>
+  </div>
+</section>
+
+<section class="sec">
+  <div class="wrap cols">
+
+    <div class="c7">
+      <div class="prose">
+        <h2 data-reveal>How a proposal moves</h2>
+        <p data-reveal>A validator stakes CORE and submits a proposal with the exact line of the specification it would change. The text is hashed and the hash is what gets voted on, so the proposal cannot be edited mid-flight by anyone, including its author.</p>
+        <p data-reveal>Voting runs for seven days. A proposal passes on a simple majority of the CORE that voted, provided the total turnout clears 62.5% of all staked CORE. Abstentions count towards quorum and towards nothing else.</p>
+        <p data-reveal>The timelock is the part that matters. Forty eight hours pass between the close of voting and the moment the change can be applied, and the change can only land at an epoch boundary. Anyone with a node sees the amendment in advance and has time to leave.</p>
+      </div>
+    </div>
+
+    <div class="c5">
+      <div class="plate" data-ui data-reveal>
+        <div class="plate__head"><b>The parameters</b><span>as written</span></div>
+        <dl class="kv">
+          <div><dt>Quorum on staked CORE</dt><dd>62.5%</dd></div>
+          <div><dt>Pass threshold on votes cast</dt><dd>51%</dd></div>
+          <div><dt>Voting window</dt><dd>7 days</dd></div>
+          <div><dt>Timelock</dt><dd>48 hours</dd></div>
+          <div><dt>Earliest effect</dt><dd>epoch boundary</dd></div>
+          <div><dt>Who may propose</dt><dd>any staked validator</dd></div>
+        </dl>
+      </div>
+      <p class="note" style="margin-top: 1.25rem;" data-reveal>Quorum is measured against staked CORE, not against circulating supply, because the people who secure the chain are the ones who answer for it.</p>
+    </div>
+
+  </div>
+</section>
+
+<section class="band band--surface">
+  <div class="wrap">
+    <div class="band__head">
+      <h2 class="band__title" data-reveal>Four proposals, in the state the spec leaves them.</h2>
+      <p class="band__say" data-reveal>Each row carries the yes share as it stood when the example was written. Nothing here is counting anything.</p>
+    </div>
+
+    <div class="plate" data-ui data-reveal>
+      <div class="plate__head"><b>Proposal register</b><span>demo figures</span></div>
+      <ul class="register">
+        <li class="proposal" data-reveal>
+          <div class="proposal__head">
+            <span class="proposal__id">BIP-42 &middot; core architecture</span>
+            <span class="pill pill--live">voting, 2 days left</span>
+          </div>
+          <h3>Raise the lane count from 16 to 32</h3>
+          <p class="note">Doubling the lanes doubles the batch one shard executes and doubles the state a validator holds in flight. The throughput model on the overview page moves from 83,300 to 166,600 transactions per second at full load, and the per-lane execution figure stays where it is.</p>
+          <div class="meter">
+            <div class="meter__track"><div class="meter__fill" style="width: 89%"></div></div>
+            <div class="meter__labels"><span><b>89%</b> yes</span><span>11% no</span><span>turnout 71.4%</span></div>
+          </div>
+        </li>
+
+        <li class="proposal" data-reveal>
+          <div class="proposal__head">
+            <span class="proposal__id">BIP-44 &middot; parameters</span>
+            <span class="pill pill--wait">queued, timelock 48 h</span>
+          </div>
+          <h3>Reduce quorum from 62.5% to 60%</h3>
+          <p class="note">A lower quorum makes a hostile takeover cheaper and makes a stalled chain less likely. The specification calls this the one parameter that should be moved slowly in either direction.</p>
+          <div class="meter">
+            <div class="meter__track"><div class="meter__fill" style="width: 64%"></div></div>
+            <div class="meter__labels"><span><b>64%</b> yes</span><span>36% no</span><span>turnout 68.9%</span></div>
+          </div>
+        </li>
+
+        <li class="proposal" data-reveal>
+          <div class="proposal__head">
+            <span class="proposal__id">BIP-39 &middot; validators</span>
+            <span class="pill pill--ok">passed, live at epoch 412</span>
+          </div>
+          <h3>Raise the validator ceiling from 1,438 to 1,600</h3>
+          <p class="note">The ceiling was set by the round trip the ordering layer could tolerate, not by the number of machines available. This amendment moves it by 11%, and the 400 ms ordering figure is unchanged.</p>
+          <div class="meter">
+            <div class="meter__track"><div class="meter__fill" style="width: 78%"></div></div>
+            <div class="meter__labels"><span><b>78%</b> yes</span><span>22% no</span><span>turnout 74.2%</span></div>
+          </div>
+        </li>
+
+        <li class="proposal" data-reveal>
+          <div class="proposal__head">
+            <span class="proposal__id">BIP-37 &middot; shard 0x05</span>
+            <span class="pill pill--wait">rejected, 44% yes</span>
+          </div>
+          <h3>Move shard 0x05 from state proofs to witnesses</h3>
+          <p class="note">The proposal halved the data a light client had to hold and moved the cost onto every full node in the shard. It failed on turnout more than on the argument.</p>
+          <div class="meter">
+            <div class="meter__track"><div class="meter__fill" style="width: 44%"></div></div>
+            <div class="meter__labels"><span><b>44%</b> yes</span><span>56% no</span><span>turnout 51.6%</span></div>
+          </div>
+        </li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<section class="sec">
+  <div class="wrap cols">
+    <div class="c7">
+      <div class="callout" data-reveal>
+        <h2>Nothing changes inside the epoch that passes it.</h2>
+        <p>A proposal that clears quorum still waits 48 hours and still lands at a boundary. Two delays, both visible, neither waivable by the proposer.</p>
+      </div>
+    </div>
+    <div class="c5">
+      <div class="prose">
+        <h2 data-reveal>Why two delays</h2>
+        <p data-reveal>The timelock protects the people who disagree. The epoch boundary protects the machines: every validator applies the amendment at the same height, so no node is briefly running a different rule to its neighbour.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="sec">
+  <div class="wrap">
+    <div class="band__head">
+      <h2 class="band__title" data-reveal>Two ways of counting a vote.</h2>
+      <p class="band__say" data-reveal>Open outcry counts in a second and leaves no paper trail worth the name. A sealed box counts in a day and leaves one that anyone can check. The specification keeps the check.</p>
+    </div>
+    <div class="figs">
+      <figure class="photo photo--wide" data-reveal>
+        <img src="assets/photos/new-york-stock-exchange-trading-floor-on.jpg" width="1280" height="857" alt="Trading posts, monitors and overhead cabling on an exchange floor" loading="lazy" decoding="async">
+        <figcaption>The New York Stock Exchange trading floor. Carol M. Highsmith, public domain, via Wikimedia Commons.</figcaption>
+      </figure>
+      <figure class="photo photo--wide" data-reveal>
+        <img src="assets/photos/greek-ballot-box.jpg" width="1280" height="1103" alt="A transparent ballot box holding folded voting envelopes, standing on a school desk" loading="lazy" decoding="async">
+        <figcaption>Ballot box, Greek legislative election, 21 May 2023. FocalPoint, CC BY-SA 4.0, via Wikimedia Commons.</figcaption>
+      </figure>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<!-- @partial:footer -->
+<footer class="site-footer">
+  <div class="wrap site-footer__inner">
+    <p>BlockCore, a specification and interface study.</p>
+    <nav class="site-footer__links" aria-label="Footer">
+      <a href="docs.html">Docs</a>
+      <a href="explorer.html">Explorer</a>
+      <a href="terms.html">Terms</a>
+      <a href="privacy.html">Privacy</a>
+    </nav>
+    <p class="site-footer__year">&copy; 2026</p>
+  </div>
+</footer>
+<!-- @endpartial -->
+
+<script type="module" src="js/shell.js"></script>
+</body>
+</html>

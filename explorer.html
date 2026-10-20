@@ -1,0 +1,202 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Explorer | BlockCore</title>
+<meta name="description" content="Blocks, transactions and shard assignments on BlockCore: a demo ledger of eight shards, 2,000 transactions per batch and 762 ms median finality.">
+<meta name="theme-color" content="#18191b">
+<link rel="manifest" href="manifest.json">
+<link rel="icon" href="assets/icon.svg" type="image/svg+xml">
+<link rel="preload" as="font" type="font/woff2" href="assets/fonts/general-sans-700.woff2" crossorigin>
+<link rel="preload" as="font" type="font/woff2" href="assets/fonts/general-sans-400.woff2" crossorigin>
+<link rel="stylesheet" href="css/tokens.css">
+<link rel="stylesheet" href="css/base.css">
+<link rel="stylesheet" href="css/pages.css">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Explorer | BlockCore">
+<meta property="og:description" content="A demo ledger of eight shards, 2,000 transactions per batch and 762 ms median finality.">
+<meta property="og:image" content="assets/og.png">
+<meta property="og:url" content="https://blockcore.vercel.app/explorer.html">
+<meta name="twitter:card" content="summary_large_image">
+<script>document.documentElement.classList.add('js')</script>
+</head>
+<body>
+
+<a class="skip" href="#main">Skip to content</a>
+
+<!-- @partial:header -->
+<header class="site-header">
+  <div class="wrap site-header__inner">
+    <a class="wordmark" href="index.html">BlockCore</a>
+    <nav class="site-nav" aria-label="Sections">
+      <a href="docs.html">Docs</a>
+      <a href="explorer.html">Explorer</a>
+      <a href="governance.html">Governance</a>
+      <a href="status.html">Status</a>
+    </nav>
+    <a class="btn btn--solid" href="developers.html">Build on BlockCore</a>
+    <button class="nav-toggle" type="button" id="nav-toggle" aria-expanded="false" aria-controls="drawer">
+      <span class="nav-toggle__bars" aria-hidden="true"></span>
+      <span class="sr-only">Menu</span>
+    </button>
+  </div>
+</header>
+
+<div class="drawer" id="drawer" hidden>
+  <button class="drawer__close" type="button" id="drawer-close" aria-label="Close menu">&#215;</button>
+  <nav aria-label="Sections">
+    <a href="docs.html">Docs</a>
+    <a href="explorer.html">Explorer</a>
+    <a href="governance.html">Governance</a>
+    <a href="status.html">Status</a>
+    <a href="developers.html">Build on BlockCore</a>
+  </nav>
+</div>
+<!-- @endpartial -->
+
+<main id="main">
+
+<section class="page-head">
+  <div class="wrap">
+    <h1 class="page-head__title" data-reveal>Eight shards, one public record.</h1>
+    <p class="page-head__lead" data-reveal>Blocks, transactions and shard assignments, laid out the way the specification describes them. Every value on this page is a demo figure: 2,000 transactions to a batch, 762 ms median finality, 8 shards.</p>
+    <p class="page-head__meta" data-reveal>
+      <a class="btn btn--solid" href="docs.html">Read the spec</a>
+      <a class="btn btn--quiet" href="status.html">The health report</a>
+    </p>
+  </div>
+</section>
+
+<section class="sec">
+  <div class="wrap cols">
+
+    <div class="c7">
+      <div class="plate" data-ui data-reveal>
+        <div class="plate__head"><b>The last eight blocks</b><span>heights descending</span></div>
+        <table class="table">
+          <thead>
+            <tr><th>Height</th><th>Shard</th><th>Txs</th><th>Finality</th><th>State root</th></tr>
+          </thead>
+          <tbody>
+            <tr><td data-label="Height">4,128,904</td><td data-label="Shard">0x03</td><td data-label="Txs">2,000</td><td data-label="Finality">742 ms</td><td data-label="State root">0x8ac1</td></tr>
+            <tr><td data-label="Height">4,128,903</td><td data-label="Shard">0x07</td><td data-label="Txs">1,984</td><td data-label="Finality">806 ms</td><td data-label="State root">0x3f70</td></tr>
+            <tr><td data-label="Height">4,128,902</td><td data-label="Shard">0x00</td><td data-label="Txs">2,000</td><td data-label="Finality">731 ms</td><td data-label="State root">0x41f2</td></tr>
+            <tr><td data-label="Height">4,128,901</td><td data-label="Shard">0x05</td><td data-label="Txs">1,931</td><td data-label="Finality">768 ms</td><td data-label="State root">0xc41e</td></tr>
+            <tr><td data-label="Height">4,128,900</td><td data-label="Shard">0x01</td><td data-label="Txs">2,000</td><td data-label="Finality">795 ms</td><td data-label="State root">0x0b93</td></tr>
+            <tr><td data-label="Height">4,128,899</td><td data-label="Shard">0x06</td><td data-label="Txs">1,962</td><td data-label="Finality">700 ms</td><td data-label="State root">0x77ad</td></tr>
+            <tr><td data-label="Height">4,128,898</td><td data-label="Shard">0x02</td><td data-label="Txs">2,000</td><td data-label="Finality">762 ms</td><td data-label="State root">0x1e40</td></tr>
+            <tr><td data-label="Height">4,128,897</td><td data-label="Shard">0x04</td><td data-label="Txs">1,946</td><td data-label="Finality">718 ms</td><td data-label="State root">0x92b6</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="note" style="margin-top: 1.25rem;" data-reveal>Blocks are one per shard, round robin. The height is global; the shard is local; the state root is one value per block, whatever the lane count inside it.</p>
+    </div>
+
+    <div class="c5">
+      <div class="prose">
+        <h2 data-reveal>What a block holds</h2>
+        <p data-reveal>A block holds a batch, and a batch is a list of transactions that have already been ordered but not yet executed. Execution is what fills the block in: sixteen lanes work the batch in parallel, and the block is only sealed once the lanes agree on one state root.</p>
+        <p data-reveal>The transaction count is therefore a result, not a target. A batch of 2,000 can seal with 1,931 if 69 of them touch an account that another lane is already writing.</p>
+      </div>
+      <div class="plate" data-ui data-reveal style="margin-top: 1.5rem;">
+        <div class="plate__head"><b>Batch anatomy</b><span>one block</span></div>
+        <dl class="kv">
+          <div><dt>Transactions offered</dt><dd>2,000</dd></div>
+          <div><dt>Lanes</dt><dd>16</dd></div>
+          <div><dt>Collisions caught</dt><dd>1</dd></div>
+          <div><dt>Transactions replayed</dt><dd>1</dd></div>
+          <div><dt>Cost of the replay</dt><dd>1.2 ms</dd></div>
+          <div><dt>State roots written</dt><dd>1</dd></div>
+        </dl>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<section class="band band--surface">
+  <div class="wrap cols">
+
+    <div class="c6">
+      <div class="plate" data-ui data-reveal>
+        <div class="plate__head"><b>One transaction, in full</b><span>the replayed one</span></div>
+        <dl class="kv">
+          <div><dt>Hash</dt><dd>0x7d31a4c9</dd></div>
+          <div><dt>Shard</dt><dd>0x00</dd></div>
+          <div><dt>Lane</dt><dd>9</dd></div>
+          <div><dt>Method</dt><dd>transfer</dd></div>
+          <div><dt>Account touched</dt><dd>0x41f2</dd></div>
+          <div><dt>Gas</dt><dd>21,000</dd></div>
+          <div><dt>Lost the lane race</dt><dd>yes</dd></div>
+          <div><dt>Replayed on lane</dt><dd>5</dd></div>
+          <div><dt>Finality</dt><dd>762 ms</dd></div>
+        </dl>
+      </div>
+      <p class="note" style="margin-top: 1.25rem;" data-reveal>Two transactions touched account 0x41f2 in the same batch. The second one, on lane 9, lost the race, waited for lane 5 to commit, and re-executed. Neither user saw a failure.</p>
+    </div>
+
+    <div class="c6">
+      <div class="plate" data-ui data-reveal>
+        <div class="plate__head"><b>Shard occupancy</b><span>demo figures</span></div>
+        <table class="table">
+          <thead>
+            <tr><th>Shard</th><th>Accent</th><th>Contracts</th><th>Load</th></tr>
+          </thead>
+          <tbody>
+            <tr><td data-label="Shard">0x00</td><td data-label="Accent">automated market makers</td><td data-label="Contracts">41</td><td data-label="Load">62%</td></tr>
+            <tr><td data-label="Shard">0x01</td><td data-label="Accent">lending pools</td><td data-label="Contracts">28</td><td data-label="Load">55%</td></tr>
+            <tr><td data-label="Shard">0x02</td><td data-label="Accent">vaults and custody</td><td data-label="Contracts">19</td><td data-label="Load">34%</td></tr>
+            <tr><td data-label="Shard">0x03</td><td data-label="Accent">payments and settlement</td><td data-label="Contracts">63</td><td data-label="Load">81%</td></tr>
+            <tr><td data-label="Shard">0x04</td><td data-label="Accent">oracles and price feeds</td><td data-label="Contracts">12</td><td data-label="Load">47%</td></tr>
+            <tr><td data-label="Shard">0x05</td><td data-label="Accent">state proof witnesses</td><td data-label="Contracts">7</td><td data-label="Load">22%</td></tr>
+            <tr><td data-label="Shard">0x06</td><td data-label="Accent">names and identity</td><td data-label="Contracts">34</td><td data-label="Load">39%</td></tr>
+            <tr><td data-label="Shard">0x07</td><td data-label="Accent">governance execution</td><td data-label="Contracts">9</td><td data-label="Load">18%</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<section class="sec">
+  <div class="wrap">
+    <div class="prose" style="margin-bottom: clamp(1.5rem, 4vw, 2.5rem);">
+      <h2 data-reveal>Why the shard is chosen by account</h2>
+      <p data-reveal>A transaction goes to the shard that owns the account it writes to, not the shard that happened to receive it first. That single rule is what keeps a cross-shard message rare: two transfers between accounts in the same shard never leave it.</p>
+      <p data-reveal>A message that does cross a shard boundary is ordered and settled like any other, and carries 41,000 gas instead of 21,000. The specification treats that as the price of a clean boundary and nothing more.</p>
+    </div>
+    <div class="figs">
+      <figure class="photo photo--wide" data-reveal>
+        <img src="assets/photos/savings-book-entries.jpg" width="1280" height="968" alt="An open savings passbook with handwritten deposits and official stamps on both pages" loading="lazy" decoding="async">
+        <figcaption>Savings book no. 880054, Polish Postal Savings Bank, 1930s. Pocztowa Kasa Oszczędności, public domain, via Wikimedia Commons.</figcaption>
+      </figure>
+      <figure class="photo photo--wide" data-reveal>
+        <img src="assets/photos/balticservers-data-center.jpg" width="1280" height="850" alt="Rows of illuminated server cabinets in a colocation hall" loading="lazy" decoding="async">
+        <figcaption>BalticServers data center. BalticServers.com, CC BY-SA 3.0, via Wikimedia Commons.</figcaption>
+      </figure>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<!-- @partial:footer -->
+<footer class="site-footer">
+  <div class="wrap site-footer__inner">
+    <p>BlockCore, a specification and interface study.</p>
+    <nav class="site-footer__links" aria-label="Footer">
+      <a href="docs.html">Docs</a>
+      <a href="explorer.html">Explorer</a>
+      <a href="terms.html">Terms</a>
+      <a href="privacy.html">Privacy</a>
+    </nav>
+    <p class="site-footer__year">&copy; 2026</p>
+  </div>
+</footer>
+<!-- @endpartial -->
+
+<script type="module" src="js/shell.js"></script>
+</body>
+</html>

@@ -1,0 +1,34 @@
+# Dependencies
+node_modules/
+
+# Build output
+dist/
+.vite/
+
+# Deployment
+.vercel/
+
+# Environment
+.env
+.env.*
+!.env.example
+
+# Review artefacts from the design gate
+.taste-skill/
+
+# Editor and tool state
+.opencode/
+opencode.json
+.idea/
+.vscode/
+
+# Logs
+*.log
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+
+# OS files
+.DS_Store
+Thumbs.db

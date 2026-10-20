@@ -1,0 +1,228 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Developers | BlockCore</title>
+<meta name="description" content="The interface BlockCore describes: submit a batch, read its blocked height, and follow the three calls that resolve a state collision. No package is published yet.">
+<meta name="theme-color" content="#18191b">
+<link rel="manifest" href="manifest.json">
+<link rel="icon" href="assets/icon.svg" type="image/svg+xml">
+<link rel="preload" as="font" type="font/woff2" href="assets/fonts/general-sans-700.woff2" crossorigin>
+<link rel="preload" as="font" type="font/woff2" href="assets/fonts/general-sans-400.woff2" crossorigin>
+<link rel="stylesheet" href="css/tokens.css">
+<link rel="stylesheet" href="css/base.css">
+<link rel="stylesheet" href="css/pages.css">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Developers | BlockCore">
+<meta property="og:description" content="Submit a batch, read its height, and follow the three calls that resolve a state collision.">
+<meta property="og:image" content="assets/og.png">
+<meta property="og:url" content="https://blockcore.vercel.app/developers.html">
+<meta name="twitter:card" content="summary_large_image">
+<script>document.documentElement.classList.add('js')</script>
+</head>
+<body>
+
+<a class="skip" href="#main">Skip to content</a>
+
+<!-- @partial:header -->
+<header class="site-header">
+  <div class="wrap site-header__inner">
+    <a class="wordmark" href="index.html">BlockCore</a>
+    <nav class="site-nav" aria-label="Sections">
+      <a href="docs.html">Docs</a>
+      <a href="explorer.html">Explorer</a>
+      <a href="governance.html">Governance</a>
+      <a href="status.html">Status</a>
+    </nav>
+    <a class="btn btn--solid" href="developers.html">Build on BlockCore</a>
+    <button class="nav-toggle" type="button" id="nav-toggle" aria-expanded="false" aria-controls="drawer">
+      <span class="nav-toggle__bars" aria-hidden="true"></span>
+      <span class="sr-only">Menu</span>
+    </button>
+  </div>
+</header>
+
+<div class="drawer" id="drawer" hidden>
+  <button class="drawer__close" type="button" id="drawer-close" aria-label="Close menu">&#215;</button>
+  <nav aria-label="Sections">
+    <a href="docs.html">Docs</a>
+    <a href="explorer.html">Explorer</a>
+    <a href="governance.html">Governance</a>
+    <a href="status.html">Status</a>
+    <a href="developers.html">Build on BlockCore</a>
+  </nav>
+</div>
+<!-- @endpartial -->
+
+<main id="main">
+
+<section class="page-head">
+  <div class="wrap">
+    <h1 class="page-head__title" data-reveal>Build against the spec.</h1>
+    <p class="page-head__lead" data-reveal>A batch goes in, a sealed block comes back. Between those two moments the scheduler places sixteen lanes, catches the one account two of them wanted, and replays the loser. No package is published yet, so treat every call below as design.</p>
+    <p class="page-head__meta" data-reveal>
+      <a class="btn btn--solid" href="docs.html">Read the spec</a>
+      <a class="btn btn--quiet" href="explorer.html">See a ledger</a>
+    </p>
+  </div>
+</section>
+
+<section class="sec">
+  <div class="wrap cols">
+
+    <div class="c7">
+      <div class="plate" data-ui data-reveal>
+        <div class="plate__head"><b>One round trip</b><span>request and response</span></div>
+<pre><code>POST /v1/batch
+{
+  "shard": "0x00",
+  "transactions": 2000
+}
+
+200 OK
+{
+  "block": 4128902,
+  "shard": "0x00",
+  "lanes": 16,
+  "collisions": 1,
+  "replayed": 1,
+  "state_root": "0x41f2c8a1",
+  "finality_ms": 762
+}</code></pre>
+      </div>
+      <p class="note" style="margin-top: 1.25rem;" data-reveal>The response carries the two figures a caller actually wants: how many collisions the batch produced, and how long the block took to settle. Both are results of execution, not inputs to it.</p>
+    </div>
+
+    <div class="c5">
+      <div class="prose">
+        <h2 data-reveal>What the interface assumes</h2>
+        <p data-reveal>A caller never names a lane. The scheduler assigns one, and it may move a transaction off that lane if another transaction already holds the account it writes to. The receipt tells you which lane finished the work, not which lane started it.</p>
+        <p data-reveal>Reads are free and never wait for the lane. A call against a shard is answered from the last committed root, so an RPC node can serve a hundred reads while a batch is still executing.</p>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<section class="band band--surface">
+  <div class="wrap cols">
+
+    <div class="c7">
+      <div class="plate" data-ui data-reveal>
+        <div class="plate__head"><b>Endpoints</b><span>as designed</span></div>
+        <table class="table">
+          <thead>
+            <tr><th>Method</th><th>Path</th><th>Returns</th></tr>
+          </thead>
+          <tbody>
+            <tr><td data-label="Method">POST</td><td data-label="Path">/v1/batch</td><td data-label="Returns">a sealed block and its finality</td></tr>
+            <tr><td data-label="Method">GET</td><td data-label="Path">/v1/block/{height}</td><td data-label="Returns">one block, its shard and root</td></tr>
+            <tr><td data-label="Method">GET</td><td data-label="Path">/v1/account/{address}</td><td data-label="Returns">balance, nonce, owning shard</td></tr>
+            <tr><td data-label="Method">GET</td><td data-label="Path">/v1/tx/{hash}</td><td data-label="Returns">receipt, lane, finality</td></tr>
+            <tr><td data-label="Method">POST</td><td data-label="Path">/v1/call</td><td data-label="Returns">a read only result</td></tr>
+            <tr><td data-label="Method">POST</td><td data-label="Path">/v1/collisions</td><td data-label="Returns">the collisions in one batch</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="note" style="margin-top: 1.25rem;" data-reveal>Six paths, no version negotiation, and no endpoint that lets a caller choose a lane. The last omission is deliberate: lane assignment is the scheduler's business.</p>
+    </div>
+
+    <div class="c5">
+      <div class="plate" data-ui data-reveal>
+        <div class="plate__head"><b>Gas, in the spec's unit</b><span>demo figures</span></div>
+        <dl class="kv">
+          <div><dt>A transfer</dt><dd>21,000</dd></div>
+          <div><dt>A mint</dt><dd>34,000</dd></div>
+          <div><dt>A swap</dt><dd>88,000</dd></div>
+          <div><dt>A cross shard message</dt><dd>41,000</dd></div>
+          <div><dt>Contract deployment</dt><dd>240,000</dd></div>
+          <div><dt>A replayed transaction</dt><dd>charged once</dd></div>
+        </dl>
+      </div>
+      <p class="note" style="margin-top: 1.25rem;" data-reveal>A transaction that loses its lane race and re-executes is charged once. Paying twice for the scheduler's mistake would make the collision visible to the user, and the collision is the scheduler's business too.</p>
+    </div>
+
+  </div>
+</section>
+
+<section class="sec">
+  <div class="wrap cols">
+
+    <div class="c7">
+      <div class="prose">
+        <h2 data-reveal>Running a node on your own machine</h2>
+        <p data-reveal>The specification describes a single binary that can scaffold a project, start a validator against one shard, and print the height as blocks seal. This is the shape of it.</p>
+      </div>
+      <div class="plate" data-ui data-reveal style="margin-top: 1.25rem;">
+        <div class="plate__head"><b>Scaffold and run</b><span>the described interface</span></div>
+<pre><code>$ blockcore new vault-registry
+  created vault-registry/Cargo.toml
+  created vault-registry/src/lib.rs
+  created blockcore.toml
+
+$ cd vault-registry
+$ blockcore node --shard 0x00
+  validator  listening on 127.0.0.1:8545
+  shard      0x00
+  lanes      16
+  batch      2000
+  height     0</code></pre>
+      </div>
+      <p class="note" style="margin-top: 1.25rem;" data-reveal>No binary is published, so these commands do not run yet. They are the interface the specification asks a client to provide, written out so it can be argued with.</p>
+    </div>
+
+    <div class="c5">
+      <div class="prose">
+        <h2 data-reveal>Where a collision shows up</h2>
+        <p data-reveal>Two transactions in one batch wrote to account 0x41f2. The scheduler caught it before either committed, held the second on lane 9, let lane 5 finish, and replayed the held transaction against the new state.</p>
+        <p data-reveal>Both transactions are in the same block. Both receipts say the same height. One of them says lane 5.</p>
+      </div>
+      <div class="callout" data-reveal style="margin-top: 1.5rem;">
+        <h2>Nothing here is live.</h2>
+        <p>No host answers on 127.0.0.1:8545, no package is on a registry, and no key is asked for. The page describes the interface, not a service.</p>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<section class="sec">
+  <div class="wrap">
+    <div class="band__head">
+      <h2 class="band__title" data-reveal>A hall and a cable landing.</h2>
+      <p class="band__say" data-reveal>One end of a network is software somebody runs. The other end is a building somebody maintains, and a cable somebody paid for.</p>
+    </div>
+    <div class="figs">
+      <figure class="photo photo--wide" data-reveal>
+        <img src="assets/photos/balticservers-data-center.jpg" width="1280" height="850" alt="Rows of illuminated server cabinets in a colocation hall" loading="lazy" decoding="async">
+        <figcaption>BalticServers data center. BalticServers.com, CC BY-SA 3.0, via Wikimedia Commons.</figcaption>
+      </figure>
+      <figure class="photo photo--wide" data-reveal>
+        <img src="assets/photos/landing-of-the-submarine-cable-port-darwin.jpg" width="1280" height="960" alt="A crowd on a beach watching a submarine telegraph cable come ashore" loading="lazy" decoding="async">
+        <figcaption>Landing of the submarine cable, Port Darwin, 7 November 1871. State Government Photographer, CC0, via Wikimedia Commons.</figcaption>
+      </figure>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<!-- @partial:footer -->
+<footer class="site-footer">
+  <div class="wrap site-footer__inner">
+    <p>BlockCore, a specification and interface study.</p>
+    <nav class="site-footer__links" aria-label="Footer">
+      <a href="docs.html">Docs</a>
+      <a href="explorer.html">Explorer</a>
+      <a href="terms.html">Terms</a>
+      <a href="privacy.html">Privacy</a>
+    </nav>
+    <p class="site-footer__year">&copy; 2026</p>
+  </div>
+</footer>
+<!-- @endpartial -->
+
+<script type="module" src="js/shell.js"></script>
+</body>
+</html>

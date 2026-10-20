@@ -1,0 +1,195 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Privacy | BlockCore</title>
+<meta name="description" content="No accounts, no analytics, no cookies, no third-party scripts. What this site loads, what it does not collect, and who made the photographs.">
+<meta name="theme-color" content="#18191b">
+<link rel="manifest" href="manifest.json">
+<link rel="icon" href="assets/icon.svg" type="image/svg+xml">
+<link rel="preload" as="font" type="font/woff2" href="assets/fonts/general-sans-700.woff2" crossorigin>
+<link rel="preload" as="font" type="font/woff2" href="assets/fonts/general-sans-400.woff2" crossorigin>
+<link rel="stylesheet" href="css/tokens.css">
+<link rel="stylesheet" href="css/base.css">
+<link rel="stylesheet" href="css/pages.css">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Privacy | BlockCore">
+<meta property="og:description" content="No accounts, no analytics, no cookies, no third-party scripts.">
+<meta property="og:image" content="assets/og.png">
+<meta property="og:url" content="https://blockcore.vercel.app/privacy.html">
+<meta name="twitter:card" content="summary_large_image">
+<script>document.documentElement.classList.add('js')</script>
+</head>
+<body>
+
+<a class="skip" href="#main">Skip to content</a>
+
+<!-- @partial:header -->
+<header class="site-header">
+  <div class="wrap site-header__inner">
+    <a class="wordmark" href="index.html">BlockCore</a>
+    <nav class="site-nav" aria-label="Sections">
+      <a href="docs.html">Docs</a>
+      <a href="explorer.html">Explorer</a>
+      <a href="governance.html">Governance</a>
+      <a href="status.html">Status</a>
+    </nav>
+    <a class="btn btn--solid" href="developers.html">Build on BlockCore</a>
+    <button class="nav-toggle" type="button" id="nav-toggle" aria-expanded="false" aria-controls="drawer">
+      <span class="nav-toggle__bars" aria-hidden="true"></span>
+      <span class="sr-only">Menu</span>
+    </button>
+  </div>
+</header>
+
+<div class="drawer" id="drawer" hidden>
+  <button class="drawer__close" type="button" id="drawer-close" aria-label="Close menu">&#215;</button>
+  <nav aria-label="Sections">
+    <a href="docs.html">Docs</a>
+    <a href="explorer.html">Explorer</a>
+    <a href="governance.html">Governance</a>
+    <a href="status.html">Status</a>
+    <a href="developers.html">Build on BlockCore</a>
+  </nav>
+</div>
+<!-- @endpartial -->
+
+<main id="main">
+
+<section class="page-head">
+  <div class="wrap">
+    <h1 class="page-head__title" data-reveal>Nothing here follows you.</h1>
+    <p class="page-head__lead" data-reveal>No account, no cookie, no analytics, no third-party script. Every stylesheet, script, font and photograph is served from this host.</p>
+    <p class="page-head__meta" data-reveal>
+      <a class="btn btn--solid" href="terms.html">Read the terms</a>
+      <a class="btn btn--quiet" href="index.html">Back to the overview</a>
+    </p>
+  </div>
+</section>
+
+<section class="sec">
+  <div class="wrap cols">
+    <div class="c7">
+      <div class="prose">
+        <h2 data-reveal>What the page loads</h2>
+        <p data-reveal>Three stylesheets, one script, a handful of font files and the photographs on the page. Every request goes to the same host that served the HTML, so no third party learns that you visited, and no request carries a referrer to anyone else.</p>
+        <p data-reveal>The typeface is self-hosted for the same reason. A font service would see every reader's address and could set its own cookie; a file on this host cannot.</p>
+      </div>
+      <div class="prose" style="margin-top: 2.5rem;">
+        <h2 data-reveal>What is not collected</h2>
+        <p data-reveal>There is no sign-in, so there is no profile. No analytics package is installed, no advertising identifier is read, no session is recorded, and no email address is asked for. The interface keeps its state in the page: reload and every slider returns to its default.</p>
+      </div>
+    </div>
+
+    <div class="c5">
+      <div class="plate" data-ui data-reveal>
+        <div class="plate__head"><b>Requests this page makes</b><span>all first party</span></div>
+        <table class="table">
+          <thead>
+            <tr><th>Request</th><th>Why</th></tr>
+          </thead>
+          <tbody>
+            <tr><td data-label="Request">tokens.css</td><td data-label="Why">colour and type</td></tr>
+            <tr><td data-label="Request">base.css</td><td data-label="Why">reset and shell</td></tr>
+            <tr><td data-label="Request">pages.css</td><td data-label="Why">this page's layout</td></tr>
+            <tr><td data-label="Request">shell.js</td><td data-label="Why">menu and reveals</td></tr>
+            <tr><td data-label="Request">general-sans-400.woff2</td><td data-label="Why">the typeface</td></tr>
+            <tr><td data-label="Request">general-sans-700.woff2</td><td data-label="Why">the typeface, bold</td></tr>
+            <tr><td data-label="Request">two photographs</td><td data-label="Why">the page's subject</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="note" style="margin-top: 1.25rem;" data-reveal>Also not loaded: any analytics package, tag manager, advertising pixel, social widget, comment system or font service.</p>
+    </div>
+  </div>
+</section>
+
+<section class="band band--surface">
+  <div class="wrap">
+    <div class="band__head">
+      <h2 class="band__title" data-reveal>What the host sees.</h2>
+      <p class="band__say" data-reveal>Like every web server, the host that delivers these files records the address a request came from and the browser that asked for it. That record sits outside this study and outside its control. Nothing in the page adds to it.</p>
+    </div>
+    <div class="figs">
+      <figure class="photo photo--wide" data-reveal>
+        <img src="assets/photos/landing-of-the-submarine-cable-port-darwin.jpg" width="1280" height="960" alt="A crowd on a beach watching a submarine telegraph cable come ashore" loading="lazy" decoding="async">
+        <figcaption>Landing of the submarine cable, Port Darwin, 7 November 1871. State Government Photographer, CC0, via Wikimedia Commons.</figcaption>
+      </figure>
+      <figure class="photo photo--wide" data-reveal>
+        <img src="assets/photos/greatwar-switchboard.jpg" width="1280" height="960" alt="A soldier seated at a timber-framed field telephone exchange, with a hand-written warning sign above the board" loading="lazy" decoding="async">
+        <figcaption>Field telephone exchange, First World War. cygk, CC BY 2.0, via Wikimedia Commons.</figcaption>
+      </figure>
+    </div>
+  </div>
+</section>
+
+<section class="sec">
+  <div class="wrap cols">
+    <div class="c7">
+      <div class="prose">
+        <h2 data-reveal>Once something is on a chain it is public</h2>
+        <p data-reveal>The specification puts every transaction, every balance and every contract call in a public record that any node can read back to the first block. That is a property of the design, not a setting, and it is worth saying plainly on the page that claims privacy elsewhere.</p>
+      </div>
+    </div>
+    <div class="c5">
+      <div class="plate" data-ui data-reveal>
+        <div class="plate__head"><b>Plainly, in one list</b><span>the whole of it</span></div>
+        <dl class="kv">
+          <div><dt>Sign-in</dt><dd>none</dd></div>
+          <div><dt>Cookies</dt><dd>none</dd></div>
+          <div><dt>Analytics</dt><dd>none</dd></div>
+          <div><dt>Third-party scripts</dt><dd>none</dd></div>
+          <div><dt>Email capture</dt><dd>none</dd></div>
+          <div><dt>Interface state</dt><dd>in the page</dd></div>
+        </dl>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="sec">
+  <div class="wrap">
+    <h2 class="band__title" data-reveal>Every photograph, and who made it.</h2>
+    <p class="band__say" data-reveal>These eight images are the only third-party work on the site. Each is credited here as well as in its caption, because a credit in one place is easy to lose.</p>
+    <div class="plate" data-ui data-reveal style="margin-top: 1.5rem;">
+      <table class="table">
+        <thead>
+          <tr><th>Photograph</th><th>Author</th><th>Licence</th></tr>
+        </thead>
+        <tbody>
+          <tr><td data-label="Photograph">BalticServers data center</td><td data-label="Author">BalticServers.com</td><td data-label="Licence">CC BY-SA 3.0</td></tr>
+          <tr><td data-label="Photograph">Muurame substation</td><td data-label="Author">Antti Lepp&auml;nen</td><td data-label="Licence">CC BY 4.0</td></tr>
+          <tr><td data-label="Photograph">Landing of the submarine cable, Port Darwin</td><td data-label="Author">State Government Photographer</td><td data-label="Licence">CC0</td></tr>
+          <tr><td data-label="Photograph">New York Stock Exchange trading floor</td><td data-label="Author">Carol M. Highsmith</td><td data-label="Licence">public domain</td></tr>
+          <tr><td data-label="Photograph">Field telephone exchange, First World War</td><td data-label="Author">cygk</td><td data-label="Licence">CC BY 2.0</td></tr>
+          <tr><td data-label="Photograph">Altes KontoBuch account book</td><td data-label="Author">Dupedianer</td><td data-label="Licence">CC BY-SA 4.0</td></tr>
+          <tr><td data-label="Photograph">Greek election ballot box</td><td data-label="Author">FocalPoint</td><td data-label="Licence">CC BY-SA 4.0</td></tr>
+          <tr><td data-label="Photograph">Polish Postal Savings Bank passbook</td><td data-label="Author">Pocztowa Kasa Oszczędności</td><td data-label="Licence">public domain</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="note" style="margin-top: 1.25rem;" data-reveal>All eight come from Wikimedia Commons. Every image is converted to greyscale and resized before it is served; no other change is made.</p>
+  </div>
+</section>
+
+</main>
+
+<!-- @partial:footer -->
+<footer class="site-footer">
+  <div class="wrap site-footer__inner">
+    <p>BlockCore, a specification and interface study.</p>
+    <nav class="site-footer__links" aria-label="Footer">
+      <a href="docs.html">Docs</a>
+      <a href="explorer.html">Explorer</a>
+      <a href="terms.html">Terms</a>
+      <a href="privacy.html">Privacy</a>
+    </nav>
+    <p class="site-footer__year">&copy; 2026</p>
+  </div>
+</footer>
+<!-- @endpartial -->
+
+<script type="module" src="js/shell.js"></script>
+</body>
+</html>

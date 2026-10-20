@@ -1,0 +1,378 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>BlockCore: sixteen execution lanes, one scheduler</title>
+<meta name="description" content="BlockCore runs a batch across sixteen execution lanes, catches the one state collision per block and finalises in under 800 ms. A specification and interface study.">
+<meta name="theme-color" content="#18191b">
+<link rel="manifest" href="manifest.json">
+<link rel="icon" href="assets/icon.svg" type="image/svg+xml">
+<link rel="preload" as="font" type="font/woff2" href="assets/fonts/general-sans-700.woff2" crossorigin>
+<link rel="preload" as="font" type="font/woff2" href="assets/fonts/general-sans-400.woff2" crossorigin>
+<link rel="stylesheet" href="css/tokens.css">
+<link rel="stylesheet" href="css/base.css">
+<link rel="stylesheet" href="css/site.css">
+<meta property="og:type" content="website">
+<meta property="og:title" content="BlockCore: sixteen execution lanes, one scheduler">
+<meta property="og:description" content="A batch spreads across sixteen lanes, the one state collision is caught and replayed, and both transactions finalise in under 800 ms.">
+<meta property="og:image" content="assets/og.png">
+<meta property="og:url" content="https://blockcore.vercel.app/">
+<meta name="twitter:card" content="summary_large_image">
+<script>document.documentElement.classList.add('js')</script>
+</head>
+<body>
+
+<a class="skip" href="#main">Skip to content</a>
+
+<!-- @partial:header -->
+<header class="site-header">
+  <div class="wrap site-header__inner">
+    <a class="wordmark" href="index.html">BlockCore</a>
+    <nav class="site-nav" aria-label="Sections">
+      <a href="docs.html">Docs</a>
+      <a href="explorer.html">Explorer</a>
+      <a href="governance.html">Governance</a>
+      <a href="status.html">Status</a>
+    </nav>
+    <a class="btn btn--solid" href="developers.html">Build on BlockCore</a>
+    <button class="nav-toggle" type="button" id="nav-toggle" aria-expanded="false" aria-controls="drawer">
+      <span class="nav-toggle__bars" aria-hidden="true"></span>
+      <span class="sr-only">Menu</span>
+    </button>
+  </div>
+</header>
+
+<div class="drawer" id="drawer" hidden>
+  <button class="drawer__close" type="button" id="drawer-close" aria-label="Close menu">&#215;</button>
+  <nav aria-label="Sections">
+    <a href="docs.html">Docs</a>
+    <a href="explorer.html">Explorer</a>
+    <a href="governance.html">Governance</a>
+    <a href="status.html">Status</a>
+    <a href="developers.html">Build on BlockCore</a>
+  </nav>
+</div>
+<!-- @endpartial -->
+
+<main id="main">
+
+  <!-- The claim, and the control that proves it. -->
+  <section class="hero">
+    <div class="wrap hero__grid">
+      <h1 class="hero__title mask">
+        <span class="mask__line"><span>Sixteen lanes.</span></span>
+        <span class="mask__line"><span>One collision caught.</span></span>
+      </h1>
+
+      <div class="hero__lead" data-reveal>
+        <p class="hero__line">Set a batch. Sixteen lanes run it at once, and the single collision is replayed.</p>
+        <a class="btn btn--solid" href="docs.html">Read the execution spec</a>
+      </div>
+
+      <div class="hero__controls" data-ui data-reveal>
+        <div class="field">
+          <div class="field__row">
+            <label for="batch">Transactions per batch</label>
+            <span class="field__value" id="batch-value">512</span>
+          </div>
+          <input type="range" id="batch" min="16" max="2048" step="16" value="512">
+        </div>
+        <div class="field">
+          <div class="field__row"><span>Execution threads</span></div>
+          <div class="switch" role="group" aria-label="Execution threads">
+            <button type="button" data-threads="16" aria-pressed="true">16</button>
+            <button type="button" data-threads="32" aria-pressed="false">32</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="scheduler" data-ui data-reveal>
+        <div class="scheduler__bar">
+          <span class="scheduler__chip">batch <b id="sched-batch">512</b> transactions</span>
+          <span class="scheduler__chip">threads <b id="sched-threads">16</b></span>
+          <span class="scheduler__chip">shard <b>0x03</b></span>
+          <span class="scheduler__chip">height <b>18,421,324</b></span>
+        </div>
+
+        <ol class="lanes" id="lanes">
+          <li class="lane" data-state="committed"><span class="lane__no">1</span><span class="lane__tx">0x8f24c1</span><span class="lane__method">swap</span><span class="lane__load"><span style="width: 24%"></span></span><span class="lane__key">0x41f2</span><span class="lane__state">committed</span></li>
+          <li class="lane" data-state="committed"><span class="lane__no">2</span><span class="lane__tx">0x3a7d09</span><span class="lane__method">transfer</span><span class="lane__load"><span style="width: 24%"></span></span><span class="lane__key">0x2db1</span><span class="lane__state">committed</span></li>
+          <li class="lane" data-state="committed"><span class="lane__no">3</span><span class="lane__tx">0xc41e88</span><span class="lane__method">mint</span><span class="lane__load"><span style="width: 70%"></span></span><span class="lane__key">0x7a03</span><span class="lane__state">committed</span></li>
+          <li class="lane" data-state="committed"><span class="lane__no">4</span><span class="lane__tx">0x90bb15</span><span class="lane__method">swap</span><span class="lane__load"><span style="width: 24%"></span></span><span class="lane__key">0x5cd9</span><span class="lane__state">committed</span></li>
+          <li class="lane" data-state="committed"><span class="lane__no">5</span><span class="lane__tx">0x2ee740</span><span class="lane__method">bridge</span><span class="lane__load"><span style="width: 100%"></span></span><span class="lane__key">0xd120</span><span class="lane__state">committed</span></li>
+          <li class="lane" data-state="committed"><span class="lane__no">6</span><span class="lane__tx">0x77c301</span><span class="lane__method">vote</span><span class="lane__load"><span style="width: 39%"></span></span><span class="lane__key">0xe994</span><span class="lane__state">committed</span></li>
+          <li class="lane" data-state="committed"><span class="lane__no">7</span><span class="lane__tx">0x15f9ab</span><span class="lane__method">transfer</span><span class="lane__load"><span style="width: 24%"></span></span><span class="lane__key">0x8b5e</span><span class="lane__state">committed</span></li>
+          <li class="lane" data-state="committed"><span class="lane__no">8</span><span class="lane__tx">0xa08d2f</span><span class="lane__method">stake</span><span class="lane__load"><span style="width: 51%"></span></span><span class="lane__key">0x179f</span><span class="lane__state">committed</span></li>
+          <li class="lane" data-state="replay"><span class="lane__no">9</span><span class="lane__tx">0x63b7c4</span><span class="lane__method">transfer</span><span class="lane__load"><span style="width: 24%"></span></span><span class="lane__key">0x41f2</span><span class="lane__state">replayed</span></li>
+          <li class="lane" data-state="committed"><span class="lane__no">10</span><span class="lane__tx">0xde1f60</span><span class="lane__method">claim</span><span class="lane__load"><span style="width: 44%"></span></span><span class="lane__key">0x2db1</span><span class="lane__state">committed</span></li>
+          <li class="lane" data-state="committed"><span class="lane__no">11</span><span class="lane__tx">0x4c92ea</span><span class="lane__method">swap</span><span class="lane__load"><span style="width: 24%"></span></span><span class="lane__key">0x7a03</span><span class="lane__state">committed</span></li>
+          <li class="lane" data-state="committed"><span class="lane__no">12</span><span class="lane__tx">0x8206b3</span><span class="lane__method">burn</span><span class="lane__load"><span style="width: 31%"></span></span><span class="lane__key">0x5cd9</span><span class="lane__state">committed</span></li>
+          <li class="lane" data-state="committed"><span class="lane__no">13</span><span class="lane__tx">0xf31d57</span><span class="lane__method">mint</span><span class="lane__load"><span style="width: 70%"></span></span><span class="lane__key">0xd120</span><span class="lane__state">committed</span></li>
+          <li class="lane" data-state="committed"><span class="lane__no">14</span><span class="lane__tx">0x6a4c88</span><span class="lane__method">vote</span><span class="lane__load"><span style="width: 39%"></span></span><span class="lane__key">0xe994</span><span class="lane__state">committed</span></li>
+          <li class="lane" data-state="committed"><span class="lane__no">15</span><span class="lane__tx">0x29e0fd</span><span class="lane__method">bridge</span><span class="lane__load"><span style="width: 100%"></span></span><span class="lane__key">0x8b5e</span><span class="lane__state">committed</span></li>
+          <li class="lane" data-state="committed"><span class="lane__no">16</span><span class="lane__tx">0xb5731c</span><span class="lane__method">transfer</span><span class="lane__load"><span style="width: 24%"></span></span><span class="lane__key">0x179f</span><span class="lane__state">committed</span></li>
+        </ol>
+        <p class="scheduler__more">Lanes 5 to 16 omitted at this width.</p>
+
+        <div class="scheduler__foot">
+          <span>1 collision on lane 9. The loser replayed in 1.8 ms.</span>
+          <span>finality <span class="scheduler__clock" id="sched-clock">762 ms</span></span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- The figure, set by a slider. -->
+  <section class="load" id="load">
+    <div class="wrap load__grid">
+      <h2 class="load__title" data-reveal>How much load?</h2>
+      <p class="load__note" data-reveal>Share of a batch that touches one account. Every conflict costs a replay, and a replay costs throughput.</p>
+
+      <div class="load__control" data-ui data-reveal>
+        <div class="field__row">
+          <label for="contention">Shared-account transfers</label>
+          <span class="field__value" id="contention-value">20%</span>
+        </div>
+        <input type="range" id="contention" min="0" max="60" step="1" value="20">
+      </div>
+
+      <p class="load__figure" data-reveal><span id="tps">83,300</span><span class="load__unit">tx/s</span></p>
+      <p class="load__work" data-reveal>8 shards &times; 16 lanes &times; 833 executions per lane-millisecond &divide; <span id="replay-factor">1.28</span> replay factor. A model of the published constants, not a measurement.</p>
+    </div>
+  </section>
+
+  <!-- Three exchanges, and the calls that carry them. -->
+  <section class="calls" id="calls">
+    <div class="wrap">
+      <h2 class="calls__title" data-reveal>The collision, in three calls.</h2>
+
+      <div class="calls__grid">
+        <ol class="calls__list">
+          <li class="call" data-reveal>
+            <p class="call__say">First, send a batch.</p>
+            <div class="call__code">
+              <button class="call__copy" type="button" data-copy>Copy</button>
+<pre><code>fn dispatch(batch: Vec&lt;Tx&gt;) {
+  let pool = Pool::new(16);
+  for tx in batch {
+    pool.spawn(|| {
+      pvm::run(tx, tx.keys());
+    });
+  }
+}</code></pre>
+            </div>
+            <div class="call__ui" data-ui>
+              <ol class="call__lanes">
+                <li class="call__lane" data-state="committed"><span>lane 1 &middot; swap</span><span>committed</span></li>
+                <li class="call__lane" data-state="committed"><span>lane 2 &middot; transfer</span><span>committed</span></li>
+                <li class="call__lane" data-state="committed"><span>lane 3 &middot; mint</span><span>committed</span></li>
+                <li class="call__lane" data-state="committed"><span>lane 4 &middot; swap</span><span>committed</span></li>
+                <li class="call__lane" data-state="committed"><span>lane 5 &middot; transfer</span><span>committed</span></li>
+                <li class="call__lane" data-state="committed"><span>lane 6 &middot; vote</span><span>committed</span></li>
+              </ol>
+            </div>
+          </li>
+
+          <li class="call" data-reveal>
+            <p class="call__say">Then two of them touch the same account.</p>
+            <div class="call__code">
+              <button class="call__copy" type="button" data-copy>Copy</button>
+<pre><code>match state.commit(tx.hash) {
+  Ok(root) =&gt; broadcast(root),
+  Err(Conflict(key)) =&gt; {
+    scheduler.replay(tx, key);
+  }
+}</code></pre>
+            </div>
+            <div class="call__ui" data-ui>
+              <ol class="call__lanes">
+                <li class="call__lane" data-state="committed"><span>lane 1 &middot; swap &middot; 0x41f2</span><span>committed</span></li>
+                <li class="call__lane" data-state="committed"><span>lane 2 &middot; transfer &middot; 0x2db1</span><span>committed</span></li>
+                <li class="call__lane" data-state="committed"><span>lane 3 &middot; mint &middot; 0x7a03</span><span>committed</span></li>
+                <li class="call__lane" data-state="committed"><span>lane 4 &middot; swap &middot; 0x5cd9</span><span>committed</span></li>
+                <li class="call__lane" data-state="conflict"><span>lane 5 &middot; transfer &middot; 0x2db1</span><span>conflict</span></li>
+                <li class="call__lane" data-state="committed"><span>lane 6 &middot; vote &middot; 0xd120</span><span>committed</span></li>
+              </ol>
+            </div>
+          </li>
+
+          <li class="call" data-reveal>
+            <p class="call__say">The scheduler replays the loser.</p>
+            <div class="call__code">
+              <button class="call__copy" type="button" data-copy>Copy</button>
+<pre><code>let again = scheduler.replay(tx);
+assert_eq!(again.root, serial.root);
+checkpoint::commit(block.height);</code></pre>
+            </div>
+            <div class="call__block" data-ui>
+              <div class="call__stat"><b>18,421,324</b><span>checkpoint height</span></div>
+              <div class="call__stat"><b>814</b><span>transactions in the block</span></div>
+              <div class="call__stat"><b>1.8 ms</b><span>cost of the replay</span></div>
+              <div class="call__stat"><b>762 ms</b><span>to finality</span></div>
+            </div>
+          </li>
+        </ol>
+
+        <div class="calls__aside">
+          <figure class="photo photo--wide" data-reveal>
+            <img src="assets/photos/landing-of-the-submarine-cable-port-darwin.jpg" width="1280" height="960" alt="A crowd on a beach watching a submarine telegraph cable come ashore" loading="lazy" decoding="async">
+            <figcaption>Landing of the submarine cable, Port Darwin, 7 November 1871. State Government Photographer, CC0, via Wikimedia Commons.</figcaption>
+          </figure>
+          <p class="calls__note" data-reveal>Parallel execution was not the hard part in 1871 either. Getting a second signal onto the same wire was.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- One control, blown up. -->
+  <section class="shards" id="shards" data-field="dark">
+    <div class="wrap shards__grid">
+      <h2 class="shards__title" data-reveal>Eight shards, eight jobs.</h2>
+      <p class="shards__say" data-reveal id="shard-say">Shard 0x00 carries automated market makers. 41 contracts, 2,104 transactions in the current batch.</p>
+
+      <div class="shardmap" data-ui data-reveal>
+        <button class="shard" type="button" data-shard="0x00" aria-pressed="true"><span class="shard__id">0x00</span><span class="shard__job">Automated market makers</span></button>
+        <button class="shard" type="button" data-shard="0x01" aria-pressed="false"><span class="shard__id">0x01</span><span class="shard__job">Payments and micropayments</span></button>
+        <button class="shard" type="button" data-shard="0x02" aria-pressed="false"><span class="shard__id">0x02</span><span class="shard__job">NFT and identity registries</span></button>
+        <button class="shard" type="button" data-shard="0x03" aria-pressed="false"><span class="shard__id">0x03</span><span class="shard__job">Cross-chain relays</span></button>
+        <button class="shard" type="button" data-shard="0x04" aria-pressed="false"><span class="shard__id">0x04</span><span class="shard__job">Token vaults and staking</span></button>
+        <button class="shard" type="button" data-shard="0x05" aria-pressed="false"><span class="shard__id">0x05</span><span class="shard__job">Oracle price feeds</span></button>
+        <button class="shard" type="button" data-shard="0x06" aria-pressed="false"><span class="shard__id">0x06</span><span class="shard__job">DAO execution</span></button>
+        <button class="shard" type="button" data-shard="0x07" aria-pressed="false"><span class="shard__id">0x07</span><span class="shard__job">Zero-knowledge verifiers</span></button>
+      </div>
+    </div>
+  </section>
+
+  <!-- The physical plant. -->
+  <section class="substrate" id="substrate">
+    <div class="wrap">
+      <h2 class="substrate__title" data-reveal>Every chain lands in a building.</h2>
+      <p class="substrate__say" data-reveal>A network of this size is a physical plant before it is software: halls of cabinets, a substation, and a cable that comes ashore somewhere. These are not BlockCore's facilities. They are where the category runs.</p>
+
+      <div class="substrate__grid">
+        <figure class="photo photo--band" data-reveal>
+          <img src="assets/photos/balticservers-data-center.jpg" width="1280" height="850" alt="Rows of illuminated server cabinets in a colocation hall" loading="lazy" decoding="async">
+          <figcaption>BalticServers data center. BalticServers.com, CC BY-SA 3.0, via Wikimedia Commons.</figcaption>
+        </figure>
+        <figure class="photo photo--band" data-reveal>
+          <img src="assets/photos/muurame-electrical-substation-transformer.jpg" width="1280" height="853" alt="A power transformer and switchgear inside a fenced substation" loading="lazy" decoding="async">
+          <figcaption>Muurame substation, Finland. Antti Lepp&auml;nen, CC BY 4.0, via Wikimedia Commons.</figcaption>
+        </figure>
+      </div>
+    </div>
+  </section>
+
+  <!-- The protocol's own numbers, and nothing borrowed. -->
+  <section class="constants" id="constants">
+    <div class="wrap constants__grid">
+      <h2 class="tile tile--accent" data-reveal>The network's constants.</h2>
+      <div class="tile" data-reveal><span class="tile__n">16</span><span class="tile__l">execution threads</span></div>
+      <div class="tile" data-reveal><span class="tile__n">8</span><span class="tile__l">shards</span></div>
+      <div class="tile" data-reveal><span class="tile__n">762 ms</span><span class="tile__l">median finality</span></div>
+      <div class="tile" data-reveal><span class="tile__n">0</span><span class="tile__l">checkpoints reverted</span></div>
+      <div class="tile" data-reveal><span class="tile__n">62.5%</span><span class="tile__l">quorum to finalise</span></div>
+      <div class="tile" data-reveal><span class="tile__n">1,438</span><span class="tile__l">validators</span></div>
+      <div class="tile" data-reveal><span class="tile__n">400 ms</span><span class="tile__l">ordering consensus</span></div>
+      <div class="tile" data-reveal><span class="tile__n">1.2 ms</span><span class="tile__l">per-lane execution</span></div>
+      <div class="tile" data-reveal><span class="tile__n">21k</span><span class="tile__l">gas for a transfer</span></div>
+      <div class="tile" data-reveal><span class="tile__n">CORE</span><span class="tile__l">unit of account</span></div>
+    </div>
+  </section>
+
+  <!-- What a developer actually asks. -->
+  <section class="faq" id="faq">
+    <div class="wrap faq__grid">
+      <div class="faq__col">
+        <h2 class="faq__title" data-reveal>Questions developers ask.</h2>
+        <figure class="photo photo--wide faq__photo" data-reveal>
+          <img src="assets/photos/new-york-stock-exchange-trading-floor-on.jpg" width="1280" height="857" alt="Trading posts, monitors and overhead cabling on an exchange floor" loading="lazy" decoding="async">
+          <figcaption>The New York Stock Exchange trading floor. Carol M. Highsmith, public domain, via Wikimedia Commons.</figcaption>
+        </figure>
+      </div>
+
+      <div class="faq__list">
+        <details class="q" name="faq" data-reveal>
+          <summary><span>Is it EVM-compatible?</span><span class="q__sign" aria-hidden="true"></span></summary>
+          <p class="q__a">Contracts compile to the same bytecode. The runtime executes EVM bytecode unmodified and adds the parallel scheduler on top, so an existing contract keeps its address, its ABI and its gas semantics.</p>
+        </details>
+
+        <details class="q" name="faq" data-reveal>
+          <summary><span>What happens when two transactions touch one account?</span><span class="q__sign" aria-hidden="true"></span></summary>
+          <p class="q__a">One commits and the other is re-executed against the updated state. The replay costs about 1.2 ms, and the second result is byte-identical to running both in sequence. That equality is what the scheduler asserts before it checkpoints.</p>
+        </details>
+
+        <details class="q" name="faq" data-reveal>
+          <summary><span>How do I run a node?</span><span class="q__sign" aria-hidden="true"></span></summary>
+          <p class="q__a">Install the CLI, then run it for one shard. A full node keeps state for that shard and headers for the other seven, and it reaches the tip from a snapshot in about four minutes.</p>
+        </details>
+
+        <details class="q" name="faq" data-reveal>
+          <summary><span>What is the finality guarantee, exactly?</span><span class="q__sign" aria-hidden="true"></span></summary>
+          <p class="q__a">A block is final once 62.5% of the 1,438 validators sign its ordering. Execution then runs asynchronously against that order, so the median is 762 ms and no checkpoint has been reverted since genesis.</p>
+        </details>
+
+        <details class="q" name="faq" data-reveal>
+          <summary><span>Where does governance live?</span><span class="q__sign" aria-hidden="true"></span></summary>
+          <p class="q__a">Shard 0x06 executes proposals. Voting weight is stake, quorum is 62.5%, and an accepted proposal runs as a scheduled transaction against the parameter it changes.</p>
+        </details>
+
+        <details class="q" name="faq" data-reveal>
+          <summary><span>What does a transaction cost?</span><span class="q__sign" aria-hidden="true"></span></summary>
+          <p class="q__a">A transfer is 21,000 gas at 14.2 Gwei. Parallel execution does not change gas accounting. It changes how much of it one block can carry.</p>
+        </details>
+
+        <details class="q" name="faq" data-reveal>
+          <summary><span>Can I bridge, or is that a shard?</span><span class="q__sign" aria-hidden="true"></span></summary>
+          <p class="q__a">Shard 0x03 runs cross-chain relays. Value arriving from another chain is credited once its source checkpoint verifies, which is the only step in the system that waits on a foreign chain.</p>
+        </details>
+      </div>
+
+      <p class="faq__note" data-reveal>BlockCore is a specification and interface study. These answers describe the design as written, not a deployed network.</p>
+    </div>
+  </section>
+
+  <!-- The first developer step, already open. -->
+  <section class="start" id="start">
+    <div class="wrap start__grid">
+      <h2 class="start__title" data-reveal>Run your<br>first block.</h2>
+      <p class="start__say" data-reveal>The CLI scaffolds the project, starts a local validator and prints the height it reaches.</p>
+
+      <div class="install" data-ui data-reveal>
+        <pre class="install__code"><code>npm install @blockcore/sdk
+npx blockcore init</code></pre>
+        <form class="install__form" id="scaffold">
+          <label for="project-name">Project name</label>
+          <input id="project-name" type="text" name="project" value="counter" spellcheck="false" autocomplete="off">
+          <div class="seg" role="group" aria-label="Contract language">
+            <button type="button" data-lang="rust" aria-pressed="true">Rust</button>
+            <button type="button" data-lang="solidity" aria-pressed="false">Solidity</button>
+          </div>
+          <button class="btn btn--solid" type="submit">Create the project</button>
+          <p class="install__note" id="scaffold-note" hidden>This is a study, so there is no CLI to run here.</p>
+        </form>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<!-- @partial:footer -->
+<footer class="site-footer">
+  <div class="wrap site-footer__inner">
+    <p>BlockCore, a specification and interface study.</p>
+    <nav class="site-footer__links" aria-label="Footer">
+      <a href="docs.html">Docs</a>
+      <a href="explorer.html">Explorer</a>
+      <a href="terms.html">Terms</a>
+      <a href="privacy.html">Privacy</a>
+    </nav>
+    <p class="site-footer__year">&copy; 2026</p>
+  </div>
+</footer>
+<!-- @endpartial -->
+
+<script type="module" src="js/shell.js"></script>
+<script type="module" src="js/scheduler.js"></script>
+</body>
+</html>

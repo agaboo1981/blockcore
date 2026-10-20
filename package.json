@@ -1,0 +1,27 @@
+{
+  "name": "blockcore",
+  "version": "1.0.0",
+  "private": true,
+  "description": "A specification and interface study for a chain with sixteen execution lanes per shard and a scheduler that catches the one state collision in each batch.",
+  "license": "MIT",
+  "author": "Joshua (https://github.com/agaboo1981)",
+  "homepage": "https://blockcore.vercel.app",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/agaboo1981/blockcore.git"
+  },
+  "engines": {
+    "node": "^20.19.0 || >=22.12.0"
+  },
+  "scripts": {
+    "dev": "vite",
+    "partials": "node scripts/build-partials.cjs",
+    "seo": "node scripts/generate-seo-files.cjs",
+    "prebuild": "npm run partials && npm run seo",
+    "build": "vite build",
+    "preview": "vite preview"
+  },
+  "devDependencies": {
+    "vite": "^8.0.0"
+  }
+}

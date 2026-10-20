@@ -1,0 +1,208 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Status | BlockCore</title>
+<meta name="description" content="BlockCore runs no validators and hosts no endpoints, so there is nothing to report. This is the health report the specification calls for, filled with the interface's demo figures.">
+<meta name="theme-color" content="#18191b">
+<link rel="manifest" href="manifest.json">
+<link rel="icon" href="assets/icon.svg" type="image/svg+xml">
+<link rel="preload" as="font" type="font/woff2" href="assets/fonts/general-sans-700.woff2" crossorigin>
+<link rel="preload" as="font" type="font/woff2" href="assets/fonts/general-sans-400.woff2" crossorigin>
+<link rel="stylesheet" href="css/tokens.css">
+<link rel="stylesheet" href="css/base.css">
+<link rel="stylesheet" href="css/pages.css">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Status | BlockCore">
+<meta property="og:description" content="The health report the specification calls for, filled with the interface's demo figures.">
+<meta property="og:image" content="assets/og.png">
+<meta property="og:url" content="https://blockcore.vercel.app/status.html">
+<meta name="twitter:card" content="summary_large_image">
+<script>document.documentElement.classList.add('js')</script>
+</head>
+<body>
+
+<a class="skip" href="#main">Skip to content</a>
+
+<!-- @partial:header -->
+<header class="site-header">
+  <div class="wrap site-header__inner">
+    <a class="wordmark" href="index.html">BlockCore</a>
+    <nav class="site-nav" aria-label="Sections">
+      <a href="docs.html">Docs</a>
+      <a href="explorer.html">Explorer</a>
+      <a href="governance.html">Governance</a>
+      <a href="status.html">Status</a>
+    </nav>
+    <a class="btn btn--solid" href="developers.html">Build on BlockCore</a>
+    <button class="nav-toggle" type="button" id="nav-toggle" aria-expanded="false" aria-controls="drawer">
+      <span class="nav-toggle__bars" aria-hidden="true"></span>
+      <span class="sr-only">Menu</span>
+    </button>
+  </div>
+</header>
+
+<div class="drawer" id="drawer" hidden>
+  <button class="drawer__close" type="button" id="drawer-close" aria-label="Close menu">&#215;</button>
+  <nav aria-label="Sections">
+    <a href="docs.html">Docs</a>
+    <a href="explorer.html">Explorer</a>
+    <a href="governance.html">Governance</a>
+    <a href="status.html">Status</a>
+    <a href="developers.html">Build on BlockCore</a>
+  </nav>
+</div>
+<!-- @endpartial -->
+
+<main id="main">
+
+<section class="page-head">
+  <div class="wrap">
+    <h1 class="page-head__title" data-reveal>What a status page would say.</h1>
+    <p class="page-head__lead" data-reveal>No validator is running and no endpoint is hosted, so there is nothing live to report. What follows is the report the specification asks for, filled with the interface's demo figures.</p>
+    <p class="page-head__meta" data-reveal>
+      <a class="btn btn--solid" href="docs.html">Read the spec</a>
+      <a class="btn btn--quiet" href="terms.html">What is not offered</a>
+    </p>
+  </div>
+</section>
+
+<section class="sec">
+  <div class="wrap cols">
+
+    <div class="c7">
+      <div class="plate" data-ui data-reveal>
+        <div class="plate__head"><b>Finality, one run of 24 blocks</b><span>demo figures, milliseconds</span></div>
+        <div class="bars" aria-hidden="true">
+          <span style="height: 56%"></span>
+          <span style="height: 88%" data-over="1"></span>
+          <span style="height: 50.5%"></span>
+          <span style="height: 69%"></span>
+          <span style="height: 82.5%"></span>
+          <span style="height: 35%"></span>
+          <span style="height: 66%"></span>
+          <span style="height: 44%"></span>
+          <span style="height: 75%"></span>
+          <span style="height: 97%" data-over="1"></span>
+          <span style="height: 66%"></span>
+          <span style="height: 30%"></span>
+          <span style="height: 91%" data-over="1"></span>
+          <span style="height: 53%"></span>
+          <span style="height: 72%"></span>
+          <span style="height: 36%"></span>
+          <span style="height: 79.5%"></span>
+          <span style="height: 59%"></span>
+          <span style="height: 100%" data-over="1"></span>
+          <span style="height: 42.5%"></span>
+          <span style="height: 68%"></span>
+          <span style="height: 48%"></span>
+          <span style="height: 84%"></span>
+          <span style="height: 61%"></span>
+        </div>
+        <div class="bars__axis">
+          <span>Block 1 &middot; 690 ms</span>
+          <span>Block 19 &middot; 830 ms</span>
+        </div>
+      </div>
+      <p class="note" style="margin-top: 1.25rem;" data-reveal>Twenty four blocks, none slower than 830 ms and none faster than 690 ms. Four of them, in orange, ran past 800 ms. The median is 762 ms, which is the figure the rest of the site quotes.</p>
+    </div>
+
+    <div class="c5">
+      <div class="prose">
+        <h2 data-reveal>Where these numbers come from</h2>
+        <p data-reveal>The model is written down on the <a href="index.html">overview page</a>: a batch holds 2,000 transactions, execution spreads across 16 lanes in each of 8 shards, and ordering consensus takes 400 ms before execution begins. Change the batch size and the finality figure moves with it, on the page, in front of you.</p>
+        <p data-reveal>A real status page measures. This one computes, and says so at the top of the table.</p>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<section class="band band--surface">
+  <div class="wrap cols">
+
+    <div class="c7">
+      <div class="plate" data-ui data-reveal>
+        <div class="plate__head"><b>Components</b><span>demo state</span></div>
+        <table class="table">
+          <thead>
+            <tr><th>Component</th><th>Size in the spec</th><th>State</th></tr>
+          </thead>
+          <tbody>
+            <tr><td data-label="Component">Ordering consensus</td><td data-label="Size">1 to 400 validators</td><td data-label="State"><span class="pill pill--ok">nominal</span></td></tr>
+            <tr><td data-label="Component">Batch execution</td><td data-label="Size">16 lanes per shard</td><td data-label="State"><span class="pill pill--ok">nominal</span></td></tr>
+            <tr><td data-label="Component">Collision replay</td><td data-label="Size">1 to 4 per block</td><td data-label="State"><span class="pill pill--ok">nominal</span></td></tr>
+            <tr><td data-label="Component">Shards</td><td data-label="Size">8, one accent each</td><td data-label="State"><span class="pill pill--ok">nominal</span></td></tr>
+            <tr><td data-label="Component">State root</td><td data-label="Size">one per block</td><td data-label="State"><span class="pill pill--ok">nominal</span></td></tr>
+            <tr><td data-label="Component">RPC gateway</td><td data-label="Size">none</td><td data-label="State"><span class="pill pill--live">not deployed</span></td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="note" style="margin-top: 1.25rem;" data-reveal>The orange row is the point of the page. There is no gateway, because there is no network behind it, and a status page that hid that would be worse than no status page.</p>
+    </div>
+
+    <div class="c5">
+      <div class="plate" data-ui data-reveal>
+        <div class="plate__head"><b>Round trip to a validator</b><span>demo figures, milliseconds</span></div>
+        <table class="table">
+          <thead>
+            <tr><th>Region</th><th>p50</th><th>p99</th></tr>
+          </thead>
+          <tbody>
+            <tr><td data-label="Region">eu-north</td><td data-label="p50">214</td><td data-label="p99">268</td></tr>
+            <tr><td data-label="Region">eu-west</td><td data-label="p50">236</td><td data-label="p99">301</td></tr>
+            <tr><td data-label="Region">us-east</td><td data-label="p50">88</td><td data-label="p99">142</td></tr>
+            <tr><td data-label="Region">ap-south</td><td data-label="p50">412</td><td data-label="p99">508</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="prose" style="margin-top: 2rem;">
+        <h2 data-reveal>What would count as degraded</h2>
+        <p data-reveal>Three conditions. A block that misses its finality target twice in a row. A shard whose lanes fall below quorum for longer than a checkpoint window. A state root that disagrees with a second execution of the same batch.</p>
+        <p data-reveal>The third one cannot be tolerated at all. If a replay produces a different root, the block is not degraded: it is wrong, and it is thrown away.</p>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<section class="sec">
+  <div class="wrap">
+    <div class="band__head">
+      <h2 class="band__title" data-reveal>Two rooms where someone watches a board.</h2>
+      <p class="band__say" data-reveal>The hall runs on power and cooling, the exchange on attention. Neither helps if the software below has no way to say that it is unwell, which is the whole job of this page.</p>
+    </div>
+    <div class="figs">
+      <figure class="photo photo--wide" data-reveal>
+        <img src="assets/photos/balticservers-data-center.jpg" width="1280" height="850" alt="Rows of illuminated server cabinets in a colocation hall" loading="lazy" decoding="async">
+        <figcaption>BalticServers data center. BalticServers.com, CC BY-SA 3.0, via Wikimedia Commons.</figcaption>
+      </figure>
+      <figure class="photo photo--wide" data-reveal>
+        <img src="assets/photos/greatwar-switchboard.jpg" width="1280" height="960" alt="A soldier seated at a timber-framed field telephone exchange, with a hand-written warning sign above the board" loading="lazy" decoding="async">
+        <figcaption>Field telephone exchange, First World War. cygk, CC BY 2.0, via Wikimedia Commons.</figcaption>
+      </figure>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<!-- @partial:footer -->
+<footer class="site-footer">
+  <div class="wrap site-footer__inner">
+    <p>BlockCore, a specification and interface study.</p>
+    <nav class="site-footer__links" aria-label="Footer">
+      <a href="docs.html">Docs</a>
+      <a href="explorer.html">Explorer</a>
+      <a href="terms.html">Terms</a>
+      <a href="privacy.html">Privacy</a>
+    </nav>
+    <p class="site-footer__year">&copy; 2026</p>
+  </div>
+</footer>
+<!-- @endpartial -->
+
+<script type="module" src="js/shell.js"></script>
+</body>
+</html>

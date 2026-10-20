@@ -1,0 +1,203 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Docs | BlockCore execution reference</title>
+<meta name="description" content="How a BlockCore batch is ordered, spread across sixteen lanes, checked for state collisions, replayed and sealed, in the order the specification sets out.">
+<meta name="theme-color" content="#18191b">
+<link rel="manifest" href="manifest.json">
+<link rel="icon" href="assets/icon.svg" type="image/svg+xml">
+<link rel="preload" as="font" type="font/woff2" href="assets/fonts/general-sans-700.woff2" crossorigin>
+<link rel="preload" as="font" type="font/woff2" href="assets/fonts/general-sans-400.woff2" crossorigin>
+<link rel="stylesheet" href="css/tokens.css">
+<link rel="stylesheet" href="css/base.css">
+<link rel="stylesheet" href="css/pages.css">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Docs | BlockCore execution reference">
+<meta property="og:description" content="How a batch is ordered, spread across sixteen lanes, checked for collisions, replayed and sealed.">
+<meta property="og:image" content="assets/og.png">
+<meta property="og:url" content="https://blockcore.vercel.app/docs.html">
+<meta name="twitter:card" content="summary_large_image">
+<script>document.documentElement.classList.add('js')</script>
+</head>
+<body>
+
+<a class="skip" href="#main">Skip to content</a>
+
+<!-- @partial:header -->
+<header class="site-header">
+  <div class="wrap site-header__inner">
+    <a class="wordmark" href="index.html">BlockCore</a>
+    <nav class="site-nav" aria-label="Sections">
+      <a href="docs.html">Docs</a>
+      <a href="explorer.html">Explorer</a>
+      <a href="governance.html">Governance</a>
+      <a href="status.html">Status</a>
+    </nav>
+    <a class="btn btn--solid" href="developers.html">Build on BlockCore</a>
+    <button class="nav-toggle" type="button" id="nav-toggle" aria-expanded="false" aria-controls="drawer">
+      <span class="nav-toggle__bars" aria-hidden="true"></span>
+      <span class="sr-only">Menu</span>
+    </button>
+  </div>
+</header>
+
+<div class="drawer" id="drawer" hidden>
+  <button class="drawer__close" type="button" id="drawer-close" aria-label="Close menu">&#215;</button>
+  <nav aria-label="Sections">
+    <a href="docs.html">Docs</a>
+    <a href="explorer.html">Explorer</a>
+    <a href="governance.html">Governance</a>
+    <a href="status.html">Status</a>
+    <a href="developers.html">Build on BlockCore</a>
+  </nav>
+</div>
+<!-- @endpartial -->
+
+<main id="main">
+
+<section class="page-head">
+  <div class="wrap">
+    <h1 class="page-head__title" data-reveal>Execution reference.</h1>
+    <p class="page-head__lead" data-reveal>The path one batch takes from the moment it is ordered to the moment its block is sealed, in the order the specification sets it out. Eight headings, in the order a reader needs them.</p>
+    <p class="page-head__meta" data-reveal>
+      <a class="btn btn--solid" href="developers.html">The API surface</a>
+      <a class="btn btn--quiet" href="explorer.html">A worked ledger</a>
+    </p>
+  </div>
+</section>
+
+<div class="wrap doc">
+
+  <nav class="doc__nav" aria-label="On this page">
+    <a href="#overview">The shape of it</a>
+    <a href="#batch">A batch arrives unordered</a>
+    <a href="#lanes">Sixteen lanes</a>
+    <a href="#collision">The collision</a>
+    <a href="#replay">The loser re-executes</a>
+    <a href="#finality">Finality in two parts</a>
+    <a href="#shards">Eight shards</a>
+    <a href="#constants">Everything the spec fixes</a>
+  </nav>
+
+  <div class="doc__body">
+
+    <section class="doc__section" id="overview">
+      <h2 data-reveal>The shape of it</h2>
+      <p data-reveal>BlockCore is eight shards. Each shard owns a set of accounts, runs sixteen execution lanes and keeps one state root. A batch of up to 2,000 transactions is ordered first, then executed in parallel, then checked, then sealed.</p>
+      <p data-reveal>The interesting part is not the parallelism. Executing transactions side by side is a solved problem in the sense that everyone can do it badly. The interesting part is what happens when two lanes want the same account at the same moment, and this page is mostly about that.</p>
+    </section>
+
+    <section class="doc__section" id="batch">
+      <h2 data-reveal>A batch arrives unordered</h2>
+      <p data-reveal>The ordering layer does not try to sort transactions by the accounts they touch. It cannot: the accounts a transaction writes are only known once it runs, and running it is the expensive part. So the batch that reaches a shard is an unordered list, and the shard's job is to make it safe to run.</p>
+      <p data-reveal>Four hundred milliseconds are spent here, before any execution begins. That number is a floor, not a target, and it is the largest single term in the finality budget.</p>
+    </section>
+
+    <section class="doc__section" id="lanes">
+      <h2 data-reveal>Sixteen lanes, and one account each</h2>
+      <p data-reveal>Each lane takes a share of the batch and runs it against a snapshot of the state. A lane does not see what its neighbours are doing, which is what makes the work parallel and also what makes it dangerous.</p>
+      <p data-reveal>Before a transaction is allowed to commit, it declares the accounts it may write. Declarations are cheap and conservative: a caller can claim more than it touches, never less. A lane that declares an account already claimed by another lane is held back rather than rolled back.</p>
+    </section>
+
+    <section class="doc__section" id="collision">
+      <h2 data-reveal>The collision</h2>
+      <p data-reveal>A collision is one account, written by two lanes, in the same batch. Not a conflict of intent: two transactions can legitimately touch the same account in one block, and usually do. A collision only exists because of the order the scheduler chose, and it costs the batch one replay.</p>
+      <div class="plate" data-ui data-reveal style="margin-top: 0.5rem;">
+        <div class="plate__head"><b>Three calls, in order</b><span>the whole mechanism</span></div>
+<pre><code>// 1  dispatch: the batch fans out. No keys are claimed yet.
+let ids = scheduler.dispatch(batch);          // 16 lanes
+
+// 2  commit: every lane reports the accounts it wrote.
+let plan = scheduler.commit(ids);             // 1 collision, on 0x41f2
+
+// 3  replay: the loser runs again against the committed state.
+let again = scheduler.replay(plan.losers[0]);
+assert_eq!(again.root, serial.root);          // the same root, always</code></pre>
+      </div>
+      <p data-reveal>The last line is the whole guarantee. Whatever the scheduler decides, replaying the batch serially produces the same state root. If it does not, the block is discarded.</p>
+    </section>
+
+    <section class="doc__section" id="replay">
+      <h2 data-reveal>The loser re-executes</h2>
+      <p data-reveal>The held transaction waits for the winning lane to commit, then runs again against the state that commit produced. It is charged once for the gas it used, and the receipt names the lane that finished the work rather than the lane that started it.</p>
+      <p data-reveal>A replay is not free, but it is short: the held transaction has already been decoded and its declarations are known. The specification budget puts one replay at 1.2 ms, the same as one lane's share of the batch.</p>
+    </section>
+
+    <section class="doc__section" id="finality">
+      <h2 data-reveal>Finality in two parts</h2>
+      <p data-reveal>Ordering consensus takes 400 ms and is the same for every block. Execution takes however long the batch needs, and is the term that moves when you change the load. The median block settles in 762 ms; under the heaviest batch the interface allows, the figure passes 800 ms and the status page marks it.</p>
+      <p data-reveal>A block is final when two thirds of staked CORE has signed the checkpoint that contains it. Nothing is reverted after that point, which is why the site quotes a count of reverted checkpoints and why that count is zero.</p>
+    </section>
+
+    <section class="doc__section" id="shards">
+      <h2 data-reveal>Eight shards, chosen by account</h2>
+      <p data-reveal>A transaction is routed to the shard that owns the account it writes, not the shard that received it. Two accounts in the same shard settle between themselves and never involve the rest of the network.</p>
+      <p data-reveal>When a transaction genuinely has to cross, it becomes a message: ordered like any other transaction, settled like any other transaction, and charged 41,000 gas instead of 21,000.</p>
+    </section>
+
+    <section class="doc__section" id="constants">
+      <h2 data-reveal>Everything the spec fixes</h2>
+      <p data-reveal>These are the numbers the rest of the site computes from. Change one and the interface on the overview page changes with it.</p>
+      <div class="plate" data-ui data-reveal style="margin-top: 0.5rem;">
+        <div class="plate__head"><b>Constants</b><span>as written</span></div>
+        <dl class="kv">
+          <div><dt>Execution lanes per shard</dt><dd>16</dd></div>
+          <div><dt>Shards</dt><dd>8</dd></div>
+          <div><dt>Transactions per batch</dt><dd>2,000</dd></div>
+          <div><dt>Ordering consensus</dt><dd>400 ms</dd></div>
+          <div><dt>One lane's share of a batch</dt><dd>1.2 ms</dd></div>
+          <div><dt>One replay</dt><dd>1.2 ms</dd></div>
+          <div><dt>Median finality</dt><dd>762 ms</dd></div>
+          <div><dt>Quorum to finalise</dt><dd>62.5%</dd></div>
+          <div><dt>Validators</dt><dd>1,438</dd></div>
+          <div><dt>Gas for a transfer</dt><dd>21,000</dd></div>
+          <div><dt>Gas for a cross shard message</dt><dd>41,000</dd></div>
+          <div><dt>Unit of account</dt><dd>CORE</dd></div>
+        </dl>
+      </div>
+    </section>
+
+  </div>
+</div>
+
+<section class="sec">
+  <div class="wrap">
+    <div class="band__head">
+      <h2 class="band__title" data-reveal>Two machines, one rule book.</h2>
+      <p class="band__say" data-reveal>A substation turns one supply into many circuits and keeps them isolated. A hall of cabinets runs thousands of processes and keeps them isolated. The specification is about the second problem, and the first one is where the habit comes from.</p>
+    </div>
+    <div class="figs">
+      <figure class="photo photo--wide" data-reveal>
+        <img src="assets/photos/muurame-electrical-substation-transformer.jpg" width="1280" height="853" alt="A power transformer and switchgear inside a fenced substation" loading="lazy" decoding="async">
+        <figcaption>Muurame substation, Finland. Antti Lepp&auml;nen, CC BY 4.0, via Wikimedia Commons.</figcaption>
+      </figure>
+      <figure class="photo photo--wide" data-reveal>
+        <img src="assets/photos/balticservers-data-center.jpg" width="1280" height="850" alt="Rows of illuminated server cabinets in a colocation hall" loading="lazy" decoding="async">
+        <figcaption>BalticServers data center. BalticServers.com, CC BY-SA 3.0, via Wikimedia Commons.</figcaption>
+      </figure>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<!-- @partial:footer -->
+<footer class="site-footer">
+  <div class="wrap site-footer__inner">
+    <p>BlockCore, a specification and interface study.</p>
+    <nav class="site-footer__links" aria-label="Footer">
+      <a href="docs.html">Docs</a>
+      <a href="explorer.html">Explorer</a>
+      <a href="terms.html">Terms</a>
+      <a href="privacy.html">Privacy</a>
+    </nav>
+    <p class="site-footer__year">&copy; 2026</p>
+  </div>
+</footer>
+<!-- @endpartial -->
+
+<script type="module" src="js/shell.js"></script>
+</body>
+</html>

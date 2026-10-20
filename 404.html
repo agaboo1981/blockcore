@@ -1,0 +1,168 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>No route found | BlockCore</title>
+<meta name="description" content="The page you asked for is not one of BlockCore's routes. The route table shows what is served, and where to go next.">
+<meta name="theme-color" content="#18191b">
+<link rel="manifest" href="manifest.json">
+<link rel="icon" href="assets/icon.svg" type="image/svg+xml">
+<link rel="preload" as="font" type="font/woff2" href="assets/fonts/general-sans-700.woff2" crossorigin>
+<link rel="preload" as="font" type="font/woff2" href="assets/fonts/general-sans-400.woff2" crossorigin>
+<link rel="stylesheet" href="css/tokens.css">
+<link rel="stylesheet" href="css/base.css">
+<link rel="stylesheet" href="css/pages.css">
+<meta property="og:type" content="website">
+<meta property="og:title" content="No route found | BlockCore">
+<meta property="og:description" content="The page you asked for is not one of BlockCore's routes.">
+<meta property="og:image" content="assets/og.png">
+<meta property="og:url" content="https://blockcore.vercel.app/404.html">
+<meta name="twitter:card" content="summary_large_image">
+<script>document.documentElement.classList.add('js')</script>
+</head>
+<body>
+
+<a class="skip" href="#main">Skip to content</a>
+
+<!-- @partial:header -->
+<header class="site-header">
+  <div class="wrap site-header__inner">
+    <a class="wordmark" href="index.html">BlockCore</a>
+    <nav class="site-nav" aria-label="Sections">
+      <a href="docs.html">Docs</a>
+      <a href="explorer.html">Explorer</a>
+      <a href="governance.html">Governance</a>
+      <a href="status.html">Status</a>
+    </nav>
+    <a class="btn btn--solid" href="developers.html">Build on BlockCore</a>
+    <button class="nav-toggle" type="button" id="nav-toggle" aria-expanded="false" aria-controls="drawer">
+      <span class="nav-toggle__bars" aria-hidden="true"></span>
+      <span class="sr-only">Menu</span>
+    </button>
+  </div>
+</header>
+
+<div class="drawer" id="drawer" hidden>
+  <button class="drawer__close" type="button" id="drawer-close" aria-label="Close menu">&#215;</button>
+  <nav aria-label="Sections">
+    <a href="docs.html">Docs</a>
+    <a href="explorer.html">Explorer</a>
+    <a href="governance.html">Governance</a>
+    <a href="status.html">Status</a>
+    <a href="developers.html">Build on BlockCore</a>
+  </nav>
+</div>
+<!-- @endpartial -->
+
+<main id="main">
+
+<section class="page-head">
+  <div class="wrap">
+    <h1 class="page-head__title" data-reveal>Nothing resolves here.</h1>
+    <p class="page-head__lead" data-reveal>Every page on this site answers to a name. The one you asked for is not on the list, so no shard claims it.</p>
+    <p class="page-head__meta" data-reveal>
+      <a class="btn btn--solid" href="index.html">Back to the overview</a>
+      <a class="btn btn--quiet" href="docs.html">Read the spec</a>
+    </p>
+  </div>
+</section>
+
+<section class="sec">
+  <div class="wrap cols">
+
+    <div class="c7">
+      <div class="plate" data-ui data-reveal>
+        <div class="plate__head"><b>Route table</b><span>eight shards, one owner each</span></div>
+        <table class="table">
+          <thead>
+            <tr><th>Path</th><th>Shard</th><th>Result</th></tr>
+          </thead>
+          <tbody>
+            <tr><td data-label="Path">/</td><td data-label="Shard">0x00</td><td data-label="Result">served</td></tr>
+            <tr><td data-label="Path">/docs</td><td data-label="Shard">0x02</td><td data-label="Result">served</td></tr>
+            <tr><td data-label="Path">/explorer</td><td data-label="Shard">0x03</td><td data-label="Result">served</td></tr>
+            <tr><td data-label="Path">/governance</td><td data-label="Shard">0x04</td><td data-label="Result">served</td></tr>
+            <tr><td data-label="Path">/status</td><td data-label="Shard">0x05</td><td data-label="Result">served</td></tr>
+            <tr><td data-label="Path">/developers</td><td data-label="Shard">0x06</td><td data-label="Result">served</td></tr>
+            <tr><td data-label="Path">your request</td><td data-label="Shard">none</td><td data-label="Result"><span class="pill pill--live">no route</span></td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <div class="c5">
+      <div class="prose">
+        <p data-reveal>A path is split into eight partitions and hashed to a shard. When the hash lands on a partition with no owner, the request stops there, and the answer is a plain miss rather than a chain of redirects.</p>
+        <p data-reveal>Nothing is guessed and nothing is searched for. The router walks the partitions once, in order, and reports the first one that has no owner for the path.</p>
+      </div>
+      <div class="plate" data-ui data-reveal style="margin-top: 1.25rem;">
+        <div class="plate__head"><b>Three attempts</b><span>all answered the same way</span></div>
+<pre><code>$ fetch /that-page
+  404  no owner on shard 0x00 to 0x07
+
+$ fetch /that-page.html
+  404  no owner on shard 0x00 to 0x07
+
+$ fetch /that-page/
+  404  no owner on shard 0x00 to 0x07</code></pre>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<section class="band band--surface">
+  <div class="wrap">
+    <div class="band__head">
+      <h2 class="band__title" data-reveal>Two things that never carried a message.</h2>
+      <p class="band__say" data-reveal>Both are real, and both are quiet. The page you asked for is the same kind of object: a slot that exists and holds nothing.</p>
+    </div>
+    <div class="figs">
+      <figure class="photo photo--wide" data-reveal>
+        <img src="assets/photos/greatwar-switchboard.jpg" width="1280" height="960" alt="A soldier seated at a timber-framed field telephone exchange, with a hand-written warning sign above the board" loading="lazy" decoding="async">
+        <figcaption>Field telephone exchange, First World War. cygk, CC BY 2.0, via Wikimedia Commons.</figcaption>
+      </figure>
+      <figure class="photo photo--wide" data-reveal>
+        <img src="assets/photos/altes-kontobuch.jpg" width="1280" height="1008" alt="An open nineteenth-century account book with ruled pages and no entries" loading="lazy" decoding="async">
+        <figcaption>An account book, ruled and empty. Dupedianer, CC BY-SA 4.0, via Wikimedia Commons.</figcaption>
+      </figure>
+    </div>
+  </div>
+</section>
+
+<section class="sec">
+  <div class="wrap">
+    <h2 class="band__title" data-reveal>Everything this site does serve.</h2>
+    <ul class="links stagger" style="margin-top: 1rem;">
+      <li data-reveal><a href="docs.html">Docs<span>Sixteen lanes, batches, and the finality rule</span></a></li>
+      <li data-reveal><a href="explorer.html">Explorer<span>A block list, a transaction lookup, and eight shards</span></a></li>
+      <li data-reveal><a href="governance.html">Governance<span>Proposals, quorum, and a timelock</span></a></li>
+      <li data-reveal><a href="status.html">Status<span>What the health report is made of</span></a></li>
+      <li data-reveal><a href="developers.html">Developers<span>The API surface and a local node</span></a></li>
+      <li data-reveal><a href="terms.html">Terms<span>What this study is and what it is not</span></a></li>
+      <li data-reveal><a href="privacy.html">Privacy<span>No accounts, no analytics, no cookies</span></a></li>
+    </ul>
+  </div>
+</section>
+
+</main>
+
+<!-- @partial:footer -->
+<footer class="site-footer">
+  <div class="wrap site-footer__inner">
+    <p>BlockCore, a specification and interface study.</p>
+    <nav class="site-footer__links" aria-label="Footer">
+      <a href="docs.html">Docs</a>
+      <a href="explorer.html">Explorer</a>
+      <a href="terms.html">Terms</a>
+      <a href="privacy.html">Privacy</a>
+    </nav>
+    <p class="site-footer__year">&copy; 2026</p>
+  </div>
+</footer>
+<!-- @endpartial -->
+
+<script type="module" src="js/shell.js"></script>
+</body>
+</html>
